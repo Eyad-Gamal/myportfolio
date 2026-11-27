@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Eyad Gamal | Full-Stack Web Developer</title>
+ <meta name="description" content="Eyad Gamal, Full-Stack Developer (Laravel, Node.js, React) building e-commerce platforms with payments, shipping, and VPS/Docker deployment. Based in Cairo, available for freelance and remote work.">
+ <link rel="canonical" href="https://eyad-gamal.github.io/myportfolio/">
+ <link rel="icon" type="image/svg+xml" href="favicon.svg">
+ <meta name="theme-color" content="#07090e">
+
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="Eyad Gamal | Full-Stack Web Developer">
+ <meta property="og:description" content="E-commerce platforms, payment & shipping integrations, and production server management.">
+ <meta property="og:image" content="https://eyad-gamal.github.io/myportfolio/og.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta property="og:url" content="https://eyad-gamal.github.io/myportfolio/">
+ <meta name="twitter:card" content="summary_large_image">
+
+ <script type="application/ld+json">
+ {
+ "@context": "https://schema.org",
+ "@type": "Person",
+ "name": "Eyad Gamal",
+ "jobTitle": "Full-Stack Web Developer",
+ "url": "https://eyad-gamal.github.io/myportfolio/",
+ "sameAs": ["https://github.com/Eyad-Gamal", "https://linkedin.com/in/eyadgamal99"],
+ "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" }
+ }
+ </script>
+
+ <!-- Hide translatable text until the JS has applied the right language (prevents AR→EN flash) -->
+ <style>
+ html:not(.i18n-ready) [data-i18n] { opacity: 0; }
+ </style>
+ <noscript><style>[data-i18n]{opacity:1!important}</style></noscript>
+
+ <link rel="stylesheet" href="tailwind.css">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+ <style>
+ :root {
+  --bg-obsidian: #07090e;
+  --surface-card: rgba(15, 19, 30, 0.82);
+  --border-gold: rgba(212, 175, 55, 0.25);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+ }
+
+ * {
+  box-sizing: border-box;
+ }
+
+ body {
+  background-color: var(--bg-obsidian);
+  background-image:
+   radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 35%),
+   radial-gradient(circle at 85% 25%, rgba(212, 175, 55, 0.05) 0%, transparent 35%),
+   radial-gradient(circle at 50% 60%, rgba(148, 163, 184, 0.04) 0%, transparent 40%);
+  color: #f4f4f5;
+  overflow-x: hidden;
+  margin: 0;
+  font-family: 'Cairo', 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+ }
+
+ html[lang="en"] body {
+  font-family: 'Inter', 'Cairo', sans-serif;
+ }
+
+ /* Fix Arabic typography spacing & line-height so characters never overlap or crowd */
+ html[dir="rtl"] * {
+  letter-spacing: 0 !important;
+ }
+ html[dir="rtl"] .hero-title {
+  line-height: 1.48 !important;
+ }
+ html[dir="ltr"] .hero-title {
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+ }
+ html[dir="rtl"] p,
+ html[dir="rtl"] li {
+  line-height: 1.85;
+ }
+
+ #webgl-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+ }
+
+ .content-layer {
+  position: relative;
+  z-index: 10;
+ }
+
+ /* Solid glass for repeated surfaces; real blur is reserved for the navbar (.nav-glass) — blur is expensive on mobile */
+ .lux-glass {
+  background: rgba(13, 17, 27, 0.92);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+ }
+ .nav-glass {
+  background: rgba(13, 17, 27, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+ }
+
+ .lux-card {
+  background: linear-gradient(145deg, rgba(19, 24, 38, 0.92) 0%, rgba(10, 13, 22, 0.96) 100%);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+ }
+ .lux-card:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.85), 0 0 25px -8px rgba(212, 175, 55, 0.18);
+ }
+
+ .gold-gradient-text {
+  background: linear-gradient(135deg, #fff6d6 0%, #f59e0b 50%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+ }
+
+ /* Prevent awkward word breaks ("E-" / "Commerce", "End-to-" / "End") */
+ .hero-title { text-wrap: balance; }
+ .metric-val { white-space: nowrap; }
+
+ /* Skip link: visible only on keyboard focus */
+ .skip-link {
+  position: absolute;
+  top: -100px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background: #fbbf24;
+  color: #05070a;
+  font-weight: 700;
+ }
+ .skip-link:focus { top: 1rem; }
+
+ /* Touch-friendly small buttons on mobile (min 44px) */
+ @media (max-width: 767px) {
+  .tap-target { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+ }
+
+ @media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+ }
+
+ /* Project-specific creative identities */
+ .pinky-showcase {
+  background: linear-gradient(145deg, rgba(31, 14, 28, 0.88) 0%, rgba(11, 13, 22, 0.95) 100%);
+  border: 1px solid rgba(236, 72, 153, 0.32);
+  box-shadow: 0 20px 50px -15px rgba(236, 72, 153, 0.15);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+ }
+ .pinky-showcase:hover {
+  border-color: rgba(236, 72, 153, 0.65);
+  box-shadow: 0 25px 60px -12px rgba(236, 72, 153, 0.25);
+ }
+
+ .bw-showcase {
+  background: linear-gradient(145deg, rgba(24, 27, 36, 0.9) 0%, rgba(10, 12, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 20px 50px -15px rgba(255, 255, 255, 0.08);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+ }
+ .bw-showcase:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 25px 60px -12px rgba(255, 255, 255, 0.16);
+ }
+
+ .fakhm-showcase {
+  background: linear-gradient(145deg, rgba(30, 23, 12, 0.9) 0%, rgba(10, 11, 17, 0.96) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 20px 50px -15px rgba(212, 175, 55, 0.15);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+ }
+ .fakhm-showcase:hover {
+  border-color: rgba(251, 191, 36, 0.7);
+  box-shadow: 0 25px 60px -12px rgba(212, 175, 55, 0.28);
+ }
+
+ .gold-btn {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  color: #05070a;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 25px -6px rgba(245, 158, 11, 0.4);
+ }
+ .gold-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -6px rgba(245, 158, 11, 0.55);
+ }
+
+ .tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+ }
+
+ ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+ }
+ ::-webkit-scrollbar-track {
+  background: #07090e;
+ }
+ ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+ }
+ ::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+ }
+ </style>
+</head>
+<body class="selection:bg-amber-400 selection:text-black">
+
+ <a href="#main-content" class="skip-link" data-i18n="skipLink">تخطي إلى المحتوى</a>
+
+ <!-- Decorative 3D Background Canvas -->
+ <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+ <!-- Toast Notification -->
+ <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+ <div class="lux-glass px-5 py-3 rounded-full flex items-center gap-3 border border-amber-400/50 shadow-2xl">
+  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+  <span id="toast-message" class="text-sm font-semibold text-white"></span>
+ </div>
+ </div>
+
+ <!-- Main Content Layer -->
+ <div class="content-layer min-h-screen flex flex-col justify-between">
+
+ <!-- Executive Navbar -->
+ <header class="sticky top-0 z-40 px-4 sm:px-6 pt-4">
+  <nav class="max-w-7xl mx-auto lux-glass nav-glass rounded-2xl px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4" aria-label="Main">
+   <!-- Brand Logo -->
+   <a href="#hero" class="flex items-center gap-3.5 group focus:outline-none">
+    <div class="w-11 h-11 rounded-xl overflow-hidden border border-amber-400/50 bg-black flex items-center justify-center shrink-0 shadow-lg group-hover:scale-105 transition-transform">
+     <img src="assets/logo.webp" width="44" height="44" alt="Eyad Gamal Logo" class="w-full h-full object-cover" />
+    </div>
+    <div>
+     <span class="font-bold text-base sm:text-lg text-white group-hover:text-amber-300 transition-colors block leading-snug" data-i18n="brandName">إياد جمال</span>
+     <span class="text-xs text-amber-300/80 font-mono hidden sm:block" data-i18n="brandSub">Full-Stack Web Developer</span>
+    </div>
+   </a>
+
+   <!-- Desktop Navigation Links -->
+   <div class="hidden lg:flex items-center gap-1 bg-slate-950/60 p-1.5 rounded-xl border border-white/10">
+    <a href="#hero" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-amber-300 hover:bg-white/5 transition" data-i18n="navHome">الرئيسية</a>
+    <a href="#about" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-amber-300 hover:bg-white/5 transition" data-i18n="navAbout">نبذة عني</a>
+    <a href="#flagship" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-amber-300 hover:bg-white/5 transition" data-i18n="navFlagship">أبرز المشاريع</a>
+    <a href="#projects" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-amber-300 hover:bg-white/5 transition" data-i18n="navProjects">معرض الأعمال</a>
+    <a href="#estimator" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-amber-300 hover:bg-white/5 transition" data-i18n="navEstimator">تخطيط مشروعك</a>
+    <a href="#skills" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-amber-300 hover:bg-white/5 transition" data-i18n="navSkills">المهارات والخبرات</a>
+    <a href="#contact" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:text-amber-300 hover:bg-white/5 transition" data-i18n="navContact">تواصل معي</a>
+   </div>
+
+   <!-- Right Controls: Language Toggle & Direct Contact CTA -->
+   <div class="flex items-center gap-2.5">
+    <button id="btn-lang-toggle" type="button" aria-label="Switch language" class="tap-target px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-amber-300 font-mono text-xs font-bold border border-amber-400/30 transition">
+     EN
+    </button>
+
+    <a href="Eyad_Gamal_CV.pdf" download class="hidden md:inline-flex tap-target px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold border border-white/15 transition" data-i18n="navCvBtn">
+     تحميل CV
+    </a>
+
+    <a href="#contact" class="hidden sm:inline-flex gold-btn px-4 py-2 rounded-xl text-xs font-bold" data-i18n="navHireBtn">
+     ابدأ مشروعك
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button id="btn-mobile-menu" type="button" class="lg:hidden p-2.5 rounded-xl bg-slate-900 text-slate-200 border border-white/10" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+     </svg>
+    </button>
+   </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu-drawer" class="hidden lg:hidden max-w-7xl mx-auto mt-2 lux-glass rounded-2xl p-4 flex-col gap-1.5">
+   <a href="#hero" class="mobile-nav-item block px-4 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-slate-200" data-i18n="navHome">الرئيسية</a>
+   <a href="#about" class="mobile-nav-item block px-4 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-slate-200" data-i18n="navAbout">نبذة عني</a>
+   <a href="#flagship" class="mobile-nav-item block px-4 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-amber-300" data-i18n="navFlagship">أبرز المشاريع</a>
+   <a href="#projects" class="mobile-nav-item block px-4 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-slate-200" data-i18n="navProjects">معرض الأعمال</a>
+   <a href="#estimator" class="mobile-nav-item block px-4 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-slate-200" data-i18n="navEstimator">تخطيط مشروعك</a>
+   <a href="#skills" class="mobile-nav-item block px-4 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-slate-200" data-i18n="navSkills">المهارات والخبرات</a>
+   <a href="#contact" class="mobile-nav-item block px-4 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold text-slate-200" data-i18n="navContact">تواصل معي</a>
+   <a href="Eyad_Gamal_CV.pdf" download class="block px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-semibold text-amber-300" data-i18n="navCvBtn">تحميل CV</a>
+  </div>
+ </header>
+
+ <!-- MAIN CONTENT -->
+ <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-24 space-y-20 focus:outline-none">
+
+  <!-- 1. HERO SECTION (Rich Luxury Gold/Cyan Glows + Clean Breathable Arabic Typography) -->
+  <section id="hero" class="pt-4 lg:pt-8 relative">
+   <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+    <!-- Hero Text Column (7 cols) -->
+    <div class="lg:col-span-7 space-y-7">
+     <!-- Availability Badge -->
+     <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full lux-glass border border-emerald-500/35">
+      <span class="relative flex h-2.5 w-2.5">
+       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+       <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+      </span>
+      <span class="text-xs font-semibold text-emerald-300" data-i18n="heroBadge">متاح للمشاريع الحرة والعمل عن بُعد · القاهرة، مصر</span>
+     </div>
+
+     <!-- Main Headline with clean Arabic line-height & gold gradient -->
+     <div class="space-y-3">
+      <p class="text-xs font-mono uppercase text-amber-300/90" data-i18n="heroEyebrow">
+       EYAD GAMAL · FULL-STACK WEB DEVELOPER
+      </p>
+      <h1 class="hero-title text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white">
+       <span class="block" data-i18n="heroTitle1">تطوير منصات تجارة إلكترونية</span>
+       <span class="gold-gradient-text block mt-2" data-i18n="heroTitle2">وأنظمة ويب متكاملة فائقة الأداء</span>
+      </h1>
+     </div>
+
+     <!-- Clean, Breathable Bio Paragraph -->
+     <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed" data-i18n="heroDesc">
+      مطور Full-Stack متخصص في بناء الأنظمة الخلفية باستخدام Laravel 12 و Node.js / Express مع واجهات React و Next.js. أصمم قواعد بيانات مصممة لدعم أكثر من 100 ألف مستخدم، وأربط بوابات الدفع الإلكتروني وشركات الشحن، وأدير خوادم الإنتاج (Linux VPS &amp; Docker) لتسليم مشاريع مستقرة وجاهزة للنمو.
+     </p>
+
+     <!-- Primary CTA Buttons -->
+     <div class="flex flex-wrap items-center gap-3.5 pt-1">
+      <a href="#flagship" class="gold-btn px-6 py-3.5 rounded-xl text-sm sm:text-base inline-flex items-center gap-2.5">
+       <span data-i18n="ctaFlagship">استكشف أبرز المشاريع</span>
+       <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+       </svg>
+      </a>
+      <a href="Eyad_Gamal_CV.pdf" download class="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-sm sm:text-base font-semibold text-white border border-amber-400/30 transition inline-flex items-center gap-2">
+       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" /></svg>
+       <span data-i18n="ctaCv">تحميل السيرة الذاتية</span>
+      </a>
+      <a href="#estimator" class="px-4 py-3.5 text-sm sm:text-base font-semibold text-amber-300 hover:text-amber-200 underline-offset-4 hover:underline transition" data-i18n="ctaEstimator">
+       خطط لمشروعك الآن
+      </a>
+     </div>
+
+     <!-- Metrics Bar (single gold accent) -->
+     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-4">
+      <div class="lux-card p-4 rounded-2xl border-t-2 border-t-amber-400/60">
+       <div class="metric-val text-2xl font-display font-bold text-amber-300">100K+</div>
+       <div class="text-xs text-slate-300 mt-1" data-i18n="metric1">مصممة لدعم 100 ألف+ عميل مسجل</div>
+      </div>
+      <div class="lux-card p-4 rounded-2xl border-t-2 border-t-amber-400/60">
+       <div class="metric-val text-2xl font-display font-bold text-amber-300" data-i18n="metric2Val">3 متاجر</div>
+       <div class="text-xs text-slate-300 mt-1" data-i18n="metric2">متاجر لايف في بيئة الإنتاج</div>
+      </div>
+      <div class="lux-card p-4 rounded-2xl border-t-2 border-t-amber-400/60">
+       <div class="metric-val text-2xl font-display font-bold text-amber-300" data-i18n="metric3Val">7 مطورين</div>
+       <div class="text-xs text-slate-300 mt-1" data-i18n="metric3">قيادة فريق تطوير SaaS</div>
+      </div>
+      <div class="lux-card p-4 rounded-2xl border-t-2 border-t-amber-400/60">
+       <div class="metric-val text-2xl font-display font-bold text-amber-300" data-i18n="metric4Val">7 أسابيع</div>
+       <div class="text-xs text-slate-300 mt-1" data-i18n="metric4">تسليم Black &amp; White كاملاً</div>
+      </div>
+     </div>
+    </div>
+
+    <!-- Hero Right: Portrait Card with Ambient Gold/Pink Glows (5 cols) -->
+    <div class="lg:col-span-5">
+     <div id="hero-portrait-card" class="tilt-card lux-glass rounded-3xl p-4 sm:p-5 border border-amber-400/35 relative overflow-hidden group">
+      <div class="absolute -top-20 -right-20 w-52 h-52 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-pink-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Portrait Image -->
+      <div class="relative rounded-2xl overflow-hidden aspect-square bg-slate-950 border border-white/15">
+       <img src="assets/eyad-portrait.webp" width="560" height="560" fetchpriority="high" alt="Eyad Gamal" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
+       <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+
+       <!-- Bottom Info Bar -->
+       <div class="absolute bottom-3.5 inset-x-3.5 p-4 rounded-xl bg-black/85 border border-amber-400/30 flex items-center justify-between gap-3">
+        <div>
+         <h2 class="text-base sm:text-lg font-bold text-white" data-i18n="cardName">إياد جمال عبد الخالق</h2>
+         <p class="text-xs text-amber-300 font-mono mt-0.5" data-i18n="cardRole">Full-Stack Developer &amp; Technical Operations Manager</p>
+        </div>
+        <a href="#contact" class="gold-btn px-3.5 py-2 rounded-lg text-xs shrink-0" data-i18n="cardHireBtn">تواصل الآن</a>
+       </div>
+      </div>
+
+      <!-- Colored Quick Live Links -->
+      <div class="mt-3.5 grid grid-cols-3 gap-2 text-center font-mono text-xs">
+       <a href="https://pinkbunny-new.onrender.com/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 text-pink-300 border border-pink-500/25 transition truncate">
+        ● Pinky Bunny
+       </a>
+       <a href="https://blackandwhite.live" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/15 text-white border border-white/20 transition truncate">
+        ● Black &amp; White
+       </a>
+       <a href="https://fakhm-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/25 transition truncate">
+        ● Fakhm Store
+       </a>
+      </div>
+     </div>
+    </div>
+
+   </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" aria-labelledby="about-heading">
+   <div class="lg:col-span-4">
+    <span class="text-xs font-mono uppercase text-amber-400" data-i18n="aboutEyebrow">ABOUT · نبذة عني</span>
+    <h2 id="about-heading" class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5" data-i18n="aboutHeading">مين أنا وإيه اللي بدوّر عليه</h2>
+   </div>
+   <div class="lg:col-span-8 space-y-4 text-slate-300 text-base leading-relaxed">
+    <p data-i18n="aboutP1">مطور Full-Stack من القاهرة، بشتغل على منصات تجارة إلكترونية حقيقية من أول تصميم قاعدة البيانات لحد السيرفر: 3 متاجر لايف حالياً، منها متجر بديره تقنياً وتشغيلياً من فبراير 2025.</p>
+    <p data-i18n="aboutP2">بدوّر على دور Backend أو Full-Stack (عن بُعد أو في القاهرة) أو مشاريع فريلانس لمتاجر محتاجة دفع وشحن وسيرفر مستقر. اللي بيميزني إني مش بسلّم كود وأمشي: بربط بوابات الدفع وشركات الشحن، وبدير الـ VPS، وبحل مشاكل الإنتاج لما تحصل.</p>
+   </div>
+  </section>
+
+  <!-- 2. FLAGSHIP PROJECTS: PINKY BUNNY, BLACK & WHITE, AND FAKHM -->
+  <section id="flagship" class="space-y-12">
+   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+    <div>
+     <span class="text-xs font-mono uppercase text-amber-400" data-i18n="flagshipEyebrow">FEATURED CASE STUDIES · دراسات حالة حقيقية</span>
+     <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1.5" data-i18n="flagshipHeading">أبرز المشاريع: Pinky Bunny &amp; Black &amp; White &amp; فخم</h2>
+    </div>
+    <p class="text-sm text-slate-300 max-w-md" data-i18n="flagshipSub">
+     منصات تجارة إلكترونية حية بالكامل صُممت وبُنيت من قاعدة البيانات وحتى خوادم الإنتاج والربط اللوجستي.
+    </p>
+   </div>
+
+   <!-- FLAGSHIP 1: PINKY BUNNY STORE (Vibrant Rose-Pink & Warm Gold Identity) -->
+   <div class="pinky-showcase rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-72 h-72 bg-pink-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
+
+     <!-- Left Visual & KPIs (5 cols) -->
+     <div class="lg:col-span-5 space-y-4">
+      <div class="relative rounded-2xl overflow-hidden border border-pink-500/35 bg-black group">
+       <img src="assets/pinky-bunny.webp" width="800" height="450" loading="lazy" decoding="async" alt="Pinky Bunny Store Showcase" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />
+       <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+        <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-pink-600 text-white shadow-lg">LIVE ON RENDER</span>
+        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-black/85 text-pink-200 border border-pink-400/40">Laravel 12 · PHP 8.4</span>
+       </div>
+      </div>
+
+      <!-- Key Quantitative KPIs (Fully Bilingual) -->
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+       <div class="p-3.5 rounded-xl bg-white/5">
+        <div class="metric-val text-lg sm:text-xl font-display font-bold text-pink-300">100K+</div>
+        <div class="text-xs text-slate-300 mt-0.5" data-i18n="pbKpi1">مصممة لدعم العملاء المسجلين</div>
+       </div>
+       <div class="p-3.5 rounded-xl bg-white/5">
+        <div class="metric-val text-lg sm:text-xl font-display font-bold text-pink-300">500+</div>
+        <div class="text-xs text-slate-300 mt-0.5" data-i18n="pbKpi2">منتج بالكتالوج الحي</div>
+       </div>
+       <div class="p-3.5 rounded-xl bg-white/5">
+        <div class="metric-val text-lg sm:text-xl font-display font-bold text-pink-300" data-i18n="pbKpi3Val">4 طرق دفع</div>
+        <div class="text-xs text-slate-300 mt-0.5" data-i18n="pbKpi3">InstaPay &amp; V-Cash</div>
+       </div>
+      </div>
+
+      <!-- Action Links -->
+      <div class="flex flex-wrap gap-2.5">
+       <a href="https://pinkbunny-new.onrender.com/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-4 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg transition">
+        <span data-i18n="visitPinkBunny">زيارة الموقع الحي (pinkbunny-new.onrender.com)</span> ↗
+       </a>
+       <a href="https://github.com/Eyad-Gamal/pinkbunny_new" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-mono text-xs sm:text-sm border border-white/15 transition">
+        GitHub Repo ↗
+       </a>
+       <p class="w-full text-xs text-slate-300" data-i18n="renderNote">⏱ مستضاف على Render المجاني: أول فتح ممكن ياخد 30–50 ثانية.</p>
+       <button type="button" data-open-arch="pinkbunny" class="w-full px-4 py-2.5 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-200 border border-pink-400/30 text-xs font-semibold transition">
+        <span data-i18n="btnInspectArchPB">عرض المخطط المعماري وخط سير الطلبات</span>
+       </button>
+      </div>
+     </div>
+
+     <!-- Right Case Study Details (7 cols) -->
+     <div class="lg:col-span-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+       <div>
+        <span class="text-xs font-mono text-pink-400" data-i18n="pbPeriodRole">فبراير 2025 – الآن · Full-Stack Developer &amp; Technical Operations Manager</span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Pinky Bunny Store &amp; Dasta Market</h3>
+       </div>
+       <span class="px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/20 text-pink-300 border border-pink-400/35" data-i18n="pbBadgeRole">تطوير متكامل وإدارة تشغيل</span>
+      </div>
+
+      <!-- Overview & Key Engineering Highlights -->
+      <div class="space-y-3 text-sm sm:text-base text-slate-200">
+       <p data-i18n="pbOverviewText">
+        بناء وإدارة منصة تجارة إلكترونية ثنائية اللغة (عربي / إنجليزي) مبنية على Laravel 12، بكتالوج يضم أكثر من 500 منتج، ومصممة معمارياً لدعم أكثر من 100,000 عميل مسجل.
+       </p>
+       <ul class="space-y-2.5 text-sm text-slate-300">
+        <li class="flex items-start gap-2.5">
+         <span class="text-pink-400 mt-1">✦</span>
+         <span data-i18n="pbPayBullet2">عملية دفع متعددة الخطوات تدعم InstaPay، وVodafone Cash، والبطاقات البنكية، والدفع عند الاستلام (COD) مع مصادقة Email OTP.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+         <span class="text-pink-400 mt-1">✦</span>
+         <span data-i18n="pbPayBullet3">ربط API مع شركة الشحن لإرسال الطلبات تلقائياً للمخزن والمندوب وإرسال إشعارات تأكيد الاستلام للعملاء.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+         <span class="text-pink-400 mt-1">✦</span>
+         <span data-i18n="pbDevopsBullet1">إدارة خادم Hostinger VPS (Ubuntu, CloudPanel, Nginx, Supervisor, MySQL, PHP 8.4) وحل مشكلة WebSocket Timeout في حاوية Docker Evolution API.</span>
+        </li>
+       </ul>
+      </div>
+
+      <!-- Tech Stack Pills -->
+      <div class="pt-4 border-t border-white/10 flex flex-wrap gap-2">
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-pink-500/15 text-pink-300 border border-pink-500/30">Laravel 12</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-white/5 text-slate-200 border border-white/10">PHP 8.4</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-white/5 text-slate-200 border border-white/10">MySQL</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Hostinger VPS &amp; Render</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Nginx &amp; Supervisor</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Docker · Evolution API</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">InstaPay &amp; Vodafone Cash</span>
+      </div>
+     </div>
+
+    </div>
+   </div>
+
+   <!-- FLAGSHIP 2: BLACK & WHITE (High-Contrast Monochrome Silver & Gold/Cyan Accents) -->
+   <div class="bw-showcase rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+    <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
+
+     <!-- Left Case Study Details (7 cols on desktop) -->
+     <div class="lg:col-span-7 space-y-5 order-2 lg:order-1">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+       <div>
+        <span class="text-xs font-mono text-amber-300" data-i18n="bwPeriodRole">مايو – يونيو 2026 · مشروع عميل · Full-Stack Developer</span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Black &amp; White — Streetwear Platform</h3>
+       </div>
+       <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-white text-black" data-i18n="bwBadgeArch">3-Repo Architecture</span>
+      </div>
+
+      <!-- Overview & Key Engineering Highlights -->
+      <div class="space-y-3 text-sm sm:text-base text-slate-200">
+       <p data-i18n="bwOverviewText">
+        بناء وإطلاق منصة تجارة إلكترونية متكاملة لعلامة أزياء Streetwear (واجهة خلفية Node.js / Express + واجهة متجر React + لوحة تحكم React Admin)، تدير كتالوج حي يضم 85 منتجاً، وتم تسليمها بالكامل خلال 7 أسابيع.
+       </p>
+       <ul class="space-y-2.5 text-sm text-slate-300">
+        <li class="flex items-start gap-2.5">
+         <span class="text-amber-300 mt-1">✦</span>
+         <span data-i18n="bwBullet1">فصل معماري كامل عبر 3 مستودعات مستقلة بين واجهة المتجر ولوحة الإدارة والـ API.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+         <span class="text-amber-300 mt-1">✦</span>
+         <span data-i18n="bwCmsBullet1">طبقة CMS حية تمكّن الإدارة غير التقنية من تحديث بنرات ومحتوى واجهة المتجر مباشرة بدون تعديل الكود.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+         <span class="text-amber-300 mt-1">✦</span>
+         <span data-i18n="bwCmsBullet2">محرك كوبونات خصم متكامل يدعم النسب المئوية والقيم الثابتة وشروط الاستخدام مع إشعارات البريد.</span>
+        </li>
+       </ul>
+      </div>
+
+      <!-- Tech Stack Pills -->
+      <div class="pt-4 border-t border-white/10 flex flex-wrap gap-2">
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-white text-black font-bold">Node.js &amp; Express</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-white/10 text-white border border-white/20">React Storefront</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-white/10 text-white border border-white/20">React Admin CMS</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">MongoDB &amp; Mongoose</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">Coupon Engine</span>
+      </div>
+     </div>
+
+     <!-- Right Visual & KPIs (5 cols on desktop) -->
+     <div class="lg:col-span-5 space-y-4 order-1 lg:order-2">
+      <div class="relative rounded-2xl overflow-hidden border border-white/25 bg-black group">
+       <img src="assets/black-white.webp" width="800" height="450" loading="lazy" decoding="async" alt="Black &amp; White Streetwear Showcase" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />
+       <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+        <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-white text-black shadow-lg">LIVE CLIENT STORE</span>
+        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-black/85 text-white border border-white/30">Node.js · React · MongoDB</span>
+       </div>
+      </div>
+
+      <!-- KPIs (Fully Bilingual) -->
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+       <div class="p-3.5 rounded-xl bg-white/5">
+        <div class="metric-val text-lg sm:text-xl font-display font-bold text-white">85</div>
+        <div class="text-xs text-slate-300 mt-0.5" data-i18n="bwKpi1">منتج أزياء حي</div>
+       </div>
+       <div class="p-3.5 rounded-xl bg-white/5">
+        <div class="metric-val text-lg sm:text-xl font-display font-bold text-white" data-i18n="bwKpi2Val">7 أسابيع</div>
+        <div class="text-xs text-slate-300 mt-0.5" data-i18n="bwKpi2">تسليم كامل للمشروع</div>
+       </div>
+       <div class="p-3.5 rounded-xl bg-white/5">
+        <div class="metric-val text-lg sm:text-xl font-display font-bold text-white">Live CMS</div>
+        <div class="text-xs text-slate-300 mt-0.5" data-i18n="bwKpi3">تحكم فوري بالمحتوى</div>
+       </div>
+      </div>
+
+      <!-- Action Links -->
+      <div class="flex flex-wrap gap-2">
+       <a href="https://blackandwhite.live" target="_blank" rel="noopener noreferrer" class="w-full text-center px-4 py-3 rounded-xl bg-white hover:bg-slate-200 text-black font-bold text-xs sm:text-sm shadow-lg transition">
+        <span data-i18n="visitBW">زيارة المتجر الحي (blackandwhite.live)</span> ↗
+       </a>
+       <a href="https://github.com/Eyad-Gamal/black-white-backend" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono text-white border border-white/15 transition">
+        Backend ↗
+       </a>
+       <a href="https://github.com/Eyad-Gamal/black-white-frontend" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono text-white border border-white/15 transition">
+        Frontend ↗
+       </a>
+       <a href="https://github.com/Eyad-Gamal/black-white-adminpanel" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono text-white border border-white/15 transition">
+        Admin ↗
+       </a>
+       <button type="button" data-open-arch="blackwhite" class="w-full px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 border border-white/20 text-xs font-semibold transition">
+        <span data-i18n="btnInspectArchBW">عرض المخطط المعماري للمستودعات الثلاثة</span>
+       </button>
+      </div>
+     </div>
+
+    </div>
+   </div>
+
+   <!-- FLAGSHIP 3: FAKHM — LUXURY PERFUMES & FRAGRANCES (Royal Gold & Obsidian Identity) -->
+   <div class="fakhm-showcase rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
+
+     <!-- Left Visual & KPIs (5 cols) -->
+     <div class="lg:col-span-5 space-y-4">
+      <div class="relative rounded-2xl overflow-hidden border border-amber-500/35 bg-black group">
+       <img src="assets/fakhm.webp" width="800" height="450" loading="lazy" decoding="async" alt="Fakhm Luxury Perfumes Store Showcase" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />
+       <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+        <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-amber-400 text-black shadow-lg">LIVE ON RENDER</span>
+        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-black/85 text-amber-300 border border-amber-400/40">MERN Stack · Cloudinary</span>
+       </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+       <div class="p-3.5 rounded-xl bg-white/5">
+        <div class="metric-val text-lg sm:text-xl font-display font-bold text-amber-300">AR / EN</div>
+        <div class="text-xs text-slate-300 mt-0.5" data-i18n="fkKpi1">ثنائي اللغة i18next</div>
+       </div>
+       <div class="p-3.5 rounded-xl bg-white/5">
+        <div class="metric-val text-lg sm:text-xl font-display font-bold text-amber-300">Promo</div>
+        <div class="text-xs text-slate-300 mt-0.5" data-i18n="fkKpi2">محرك أكواد خصم</div>
+       </div>
+       <div class="p-3.5 rounded-xl bg-white/5">
+        <div class="metric-val text-lg sm:text-xl font-display font-bold text-amber-300">Admin</div>
+        <div class="text-xs text-slate-300 mt-0.5" data-i18n="fkKpi3">إدارة كاملة للمتجر</div>
+       </div>
+      </div>
+
+      <!-- Action Links -->
+      <div class="flex flex-wrap gap-2">
+       <a href="https://fakhm-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="w-full text-center px-4 py-3 rounded-xl gold-btn text-xs sm:text-sm">
+        <span data-i18n="visitFakhm">زيارة متجر فخم الحي (fakhm-frontend.onrender.com)</span> ↗
+       </a>
+       <p class="w-full text-xs text-slate-300" data-i18n="renderNote">⏱ مستضاف على Render المجاني: أول فتح ممكن ياخد 30–50 ثانية.</p>
+       <a href="https://github.com/Eyad-Gamal/fakhm" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono text-white border border-white/15 transition">
+        Main Repo ↗
+       </a>
+       <a href="https://github.com/Eyad-Gamal/fakhm-adminpanel" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-mono text-white border border-white/15 transition">
+        Admin Repo ↗
+       </a>
+       <button type="button" data-open-arch="fakhm" class="w-full px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/30 text-xs font-semibold transition">
+        <span data-i18n="btnInspectArchFK">عرض المخطط المعماري لمنصة فخم (MERN &amp; Admin)</span>
+       </button>
+      </div>
+     </div>
+
+     <!-- Right Case Study Details (7 cols) -->
+     <div class="lg:col-span-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+       <div>
+        <span class="text-xs font-mono text-amber-300" data-i18n="fkPeriodRole">نوفمبر 2025 – يناير 2026 · Full-Stack MERN Developer · متجر عطور فاخرة</span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" data-i18n="fkHeadingTitle">Fakhm (فخم) — Luxury Perfumes &amp; Fragrances</h3>
+       </div>
+       <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/35">MERN + Cloudinary</span>
+      </div>
+
+      <!-- Overview & Key Engineering Highlights -->
+      <div class="space-y-3 text-sm sm:text-base text-slate-200">
+       <p data-i18n="fkOverviewText">
+        منصة تجارة إلكترونية مخصصة للعطور الشرقية والفرنسية، مصممة باللونين الأسود والذهبي ومبنية باستخدام MERN Stack مع دعم كامل للغتين العربية والإنجليزية عبر react-i18next.
+       </p>
+       <ul class="space-y-2.5 text-sm text-slate-300">
+        <li class="flex items-start gap-2.5">
+         <span class="text-amber-400 mt-1">✦</span>
+         <span data-i18n="fkBullet2">ربط سحابي كامل مع Cloudinary لمعالجة وتخزين صور المنتجات عالية الدقة.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+         <span class="text-amber-400 mt-1">✦</span>
+         <span data-i18n="fkFeatBullet1">محرك أكواد خصم ديناميكي (PromoCode System) يدعم الخصومات بالنسب المئوية أو القيم الثابتة لحظياً.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+         <span class="text-amber-400 mt-1">✦</span>
+         <span data-i18n="fkArchBullet2">لوحة تحكم إدارية مستقلة للتحكم في العطور والتصنيفات وأكواد الخصم مع ربط الطلبات عبر WhatsApp.</span>
+        </li>
+       </ul>
+      </div>
+
+      <!-- Tech Stack Pills -->
+      <div class="pt-4 border-t border-white/10 flex flex-wrap gap-2">
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-400/35">React.js &amp; Vite</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-white/5 text-slate-200 border border-white/10">Node.js &amp; Express</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">MongoDB Atlas</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">Cloudinary CDN</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-white/5 text-slate-200 border border-white/10">react-i18next (AR/EN)</span>
+       <span class="px-3 py-1 rounded-lg text-xs font-mono bg-white/5 text-slate-200 border border-white/10">PromoCode Engine</span>
+      </div>
+     </div>
+
+    </div>
+   </div>
+  </section>
+
+  <!-- 3. COMPLETE PROJECT ARCHIVE -->
+  <section id="projects" class="space-y-8">
+   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div>
+     <span class="text-xs font-mono uppercase text-amber-400" data-i18n="galleryEyebrow">MORE PROJECTS · مشاريع أخرى</span>
+     <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1.5" data-i18n="galleryHeading">مشاريع أخرى</h2>
+    </div>
+
+    <!-- Filter Buttons (labels + counts are filled from projectsData in JS) -->
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+     <button type="button" data-filter="all" aria-pressed="true" class="proj-filter-btn tap-target px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-black transition" data-i18n="filterAll">الكل</button>
+     <button type="button" data-filter="fullstack" aria-pressed="false" class="proj-filter-btn tap-target px-4 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition" data-i18n="filterFullstack">Full-Stack &amp; E-Commerce</button>
+     <button type="button" data-filter="saas" aria-pressed="false" class="proj-filter-btn tap-target px-4 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition" data-i18n="filterSaas">قيادة فرق SaaS &amp; AI</button>
+     <button type="button" data-filter="frontend" aria-pressed="false" class="proj-filter-btn tap-target px-4 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition" data-i18n="filterFrontend">واجهات React</button>
+    </div>
+   </div>
+
+   <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Populated dynamically by JS -->
+   </div>
+  </section>
+
+  <!-- 4. INTERACTIVE CLIENT SCOPE PLANNER -->
+  <section id="estimator" class="lux-glass rounded-3xl p-6 sm:p-10 border border-amber-400/30">
+   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- Left: Interactive Configuration (7 cols) -->
+    <div class="lg:col-span-7 space-y-6">
+     <div>
+      <span class="text-xs font-mono uppercase text-amber-300" data-i18n="trustEyebrow">PROJECT ARCHITECTURE PLANNER · تخطيط المشروع</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5" data-i18n="trustHeading">حدّد متطلبات مشروعك واحصل على خطة تنفيذ واضحة</h2>
+      <p class="text-sm sm:text-base text-slate-300 mt-2" data-i18n="trustDesc">
+       اختر نوع المنصة والمميزات المطلوبة لترى البنية التقنية المقترحة والجدول الزمني للتسليم من مرحلة قاعدة البيانات وحتى الإطلاق على السيرفر.
+      </p>
+     </div>
+
+     <!-- Step 1 -->
+     <div class="space-y-2.5">
+      <label class="block text-xs font-mono text-amber-300" data-i18n="estStep1">1. اختر نوع المنصة أو المشروع:</label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="estimator-type-group">
+       <button type="button" data-est-type="ecommerce" class="est-type-btn p-4 rounded-2xl text-start border-2 border-amber-400 bg-amber-500/10 transition">
+        <div class="font-bold text-white text-sm" data-i18n="estType1Title">منصة تجارة إلكترونية متكاملة</div>
+        <div class="text-xs text-slate-300 mt-1" data-i18n="estType1Sub">متجر + لوحة تحكم CMS + بوابات دفع وشحن</div>
+       </button>
+       <button type="button" data-est-type="saas" class="est-type-btn p-4 rounded-2xl text-start border border-white/10 bg-white/5 hover:bg-white/10 transition">
+        <div class="font-bold text-white text-sm" data-i18n="estType2Title">نظام SaaS أو منصة ذكاء اصطناعي</div>
+        <div class="text-xs text-slate-300 mt-1" data-i18n="estType2Sub">معمارية قابلة للتوسع + صلاحيات متعددة</div>
+       </button>
+       <button type="button" data-est-type="backend" class="est-type-btn p-4 rounded-2xl text-start border border-white/10 bg-white/5 hover:bg-white/10 transition">
+        <div class="font-bold text-white text-sm" data-i18n="estType3Title">تطوير Backend API وربط الدفع والشحن</div>
+        <div class="text-xs text-slate-300 mt-1" data-i18n="estType3Sub">Laravel 12 أو Node.js/Express + قواعد بيانات</div>
+       </button>
+       <button type="button" data-est-type="devops" class="est-type-btn p-4 rounded-2xl text-start border border-white/10 bg-white/5 hover:bg-white/10 transition">
+        <div class="font-bold text-white text-sm" data-i18n="estType4Title">إدارة خوادم VPS &amp; Docker وحل الأعطال</div>
+        <div class="text-xs text-slate-300 mt-1" data-i18n="estType4Sub">Nginx, CloudPanel, Supervisor, Evolution API</div>
+       </button>
+      </div>
+     </div>
+
+     <!-- Step 2 -->
+     <div class="space-y-2.5">
+      <label class="block text-xs font-mono text-cyan-300" data-i18n="estStep2">2. اختر الإضافات والتكاملات المطلوبة:</label>
+      <div class="flex flex-wrap gap-2" id="estimator-addons-group">
+       <button type="button" data-addon="payments" class="est-addon-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/50 transition" data-i18n="addonPay">✓ بوابات الدفع (InstaPay / Vodafone Cash / Cards)</button>
+       <button type="button" data-addon="shipping" class="est-addon-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/50 transition" data-i18n="addonShip">✓ ربط API شركات الشحن وتتبع الطلبات</button>
+       <button type="button" data-addon="whatsapp" class="est-addon-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 border border-white/15 transition" data-i18n="addonWa">+ إشعارات WhatsApp (Docker Evolution API)</button>
+       <button type="button" data-addon="cms" class="est-addon-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/50 transition" data-i18n="addonCms">✓ لوحة تحكم Admin CMS وكوبونات خصم</button>
+       <button type="button" data-addon="bilingual" class="est-addon-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 border border-white/15 transition" data-i18n="addonBi">+ دعم ثنائي اللغة (عربي / إنجليزي)</button>
+      </div>
+     </div>
+    </div>
+
+    <!-- Right: Live Architecture Output (5 cols) -->
+    <div class="lg:col-span-5 lux-card rounded-2xl p-6 border border-amber-400/35 space-y-5">
+     <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+      <div>
+       <span class="text-xs font-mono text-amber-300 uppercase" data-i18n="estBlueprintTag">المخطط المقترح</span>
+       <h3 id="est-result-title" class="text-lg font-bold text-white mt-0.5">منصة تجارة إلكترونية متكاملة عالية الأداء</h3>
+      </div>
+      <div class="text-end">
+       <span id="est-result-timeline" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">5 – 7 أسابيع</span>
+       <div class="text-xs text-slate-300 mt-1.5" data-i18n="estEstimated">تقديري</div>
+      </div>
+     </div>
+
+     <div class="space-y-3.5 text-xs sm:text-sm">
+      <div>
+       <div class="text-slate-300 font-mono text-xs mb-1" data-i18n="estStackLabel">البنية التقنية المقترحة:</div>
+       <div id="est-result-stack" class="font-mono text-amber-300 font-semibold">Laravel 12 / PHP 8.4 or Node.js + React + MySQL/MongoDB + Linux VPS</div>
+      </div>
+
+      <div>
+       <div class="text-slate-300 font-mono text-xs mb-1.5" data-i18n="estDeliverablesLabel">مخرجات التنفيذ الأساسية:</div>
+       <ul id="est-result-list" class="space-y-2 text-slate-200">
+        <!-- Populated by JS -->
+       </ul>
+      </div>
+     </div>
+
+     <div class="p-3.5 rounded-xl bg-white/5 text-xs text-slate-200" data-i18n="estGuarantee">
+      التزام كامل بتسليم كود منظم وموثق على GitHub، وتأمين عمليات الدفع والمصادقة، ورفع المشروع فعلياً على خادم الإنتاج.
+     </div>
+
+     <button id="btn-send-estimate-wa" type="button" class="w-full gold-btn py-3.5 px-5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+      <span data-i18n="btnSendEstWa">إرسال هذه الخطة عبر واتساب لبدء التنفيذ</span> ↗
+     </button>
+    </div>
+
+   </div>
+  </section>
+
+  <!-- 5. TECHNICAL SKILLS & EDUCATION -->
+  <section id="skills" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+   <!-- Skills Column (7 cols) -->
+   <div class="lg:col-span-7 space-y-6">
+    <div>
+     <span class="text-xs font-mono uppercase text-amber-400" data-i18n="skillsEyebrow">TECHNICAL SKILLS · المهارات التقنية</span>
+     <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5" data-i18n="skillsHeading">التقنيات وأدوات العمل</h2>
+    </div>
+
+    <!-- Skill Category Tabs -->
+    <div class="flex flex-wrap gap-2" id="skill-tabs">
+     <button type="button" data-skill-cat="backend" class="skill-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-black transition" data-i18n="skillTabBackend">Back-End &amp; Databases</button>
+     <button type="button" data-skill-cat="frontend" class="skill-tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 border border-white/10 transition" data-i18n="skillTabFrontend">Front-End</button>
+     <button type="button" data-skill-cat="devops" class="skill-tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 border border-white/10 transition" data-i18n="skillTabDevops">DevOps &amp; VPS</button>
+     <button type="button" data-skill-cat="ai" class="skill-tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 border border-white/10 transition" data-i18n="skillTabAi">Workflow &amp; Leadership</button>
+    </div>
+
+    <!-- Skill Cards Container -->
+    <div id="skills-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+     <!-- Rendered by JS -->
+    </div>
+   </div>
+
+   <!-- Education & Certifications Column (5 cols) -->
+   <div class="lg:col-span-5 space-y-6">
+    <div>
+     <span class="text-xs font-mono uppercase text-cyan-400" data-i18n="eduEyebrow">EDUCATION &amp; CERTIFICATIONS · التعليم والشهادات</span>
+     <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5" data-i18n="eduHeading">التأهيل الأكاديمي والاعتمادات</h2>
+    </div>
+
+    <div class="space-y-3.5 relative before:absolute before:top-3 before:bottom-3 rtl:before:right-3 ltr:before:left-3 before:w-0.5 before:bg-gradient-to-b before:from-amber-400 before:to-amber-700/30">
+     <!-- Credential 1 -->
+     <div class="lux-card rounded-2xl p-5 ms-7 border border-white/10">
+      <div class="flex items-center justify-between gap-2">
+       <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300" data-i18n="edu1Badge">متوقع 2027</span>
+       <span class="text-xs font-mono text-slate-300">Computer Science</span>
+      </div>
+      <h3 class="text-base font-bold text-white mt-2" data-i18n="edu1Title">بكالوريوس علوم الحاسب</h3>
+      <p class="text-xs text-slate-300 mt-0.5" data-i18n="edu1Sub">أكاديمية القاهرة الجديدة، التجمع الخامس</p>
+      <p class="text-xs text-slate-300 mt-2" data-i18n="edu1Desc">قائد فريق مشروع التخرج (7 مطورين) لبناء منصة مُستوى (Mostawa) السحابية المدعومة بالذكاء الاصطناعي.</p>
+     </div>
+
+     <!-- Credential 2 -->
+     <div class="lux-card rounded-2xl p-5 ms-7 border border-white/10">
+      <div class="flex items-center justify-between gap-2">
+       <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300" data-i18n="edu2Badge">مكتمل</span>
+       <span class="text-xs font-mono text-slate-300">ITI</span>
+      </div>
+      <h3 class="text-base font-bold text-white mt-2" data-i18n="edu2Title">دورة Full-Stack Laravel الاحترافية</h3>
+      <p class="text-xs text-slate-300 mt-0.5" data-i18n="edu2Sub">معهد تكنولوجيا المعلومات (ITI)</p>
+      <p class="text-xs text-slate-300 mt-2" data-i18n="edu2Desc">تعمق احترافي في معمارية Laravel، أمن المعلومات، وبناء تطبيقات الويب القياسية.</p>
+     </div>
+
+     <!-- Credential 3 -->
+     <div class="lux-card rounded-2xl p-5 ms-7 border border-white/10">
+      <div class="flex items-center justify-between gap-2">
+       <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300" data-i18n="edu3Badge">أبريل 2026</span>
+       <span class="text-xs font-mono text-slate-300">NTI | Creativa</span>
+      </div>
+      <h3 class="text-base font-bold text-white mt-2" data-i18n="edu3Title">تعلم الآلة لتحليل البيانات (Machine Learning)</h3>
+      <p class="text-xs text-slate-300 mt-0.5" data-i18n="edu3Sub">المعهد القومي للاتصالات (NTI) | كرياتيفا الجيزة</p>
+      <p class="text-xs text-slate-300 mt-2" data-i18n="edu3Desc">تحليل البيانات وتطبيقات تعلم الآلة لدعم الأنظمة الذكية.</p>
+     </div>
+
+     <!-- Credential 4 -->
+     <div class="lux-card rounded-2xl p-5 ms-7 border border-white/10">
+      <div class="flex items-center justify-between gap-2">
+       <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-300" data-i18n="edu4Badge">2025</span>
+       <span class="text-xs font-mono text-slate-300">Route IT</span>
+      </div>
+      <h3 class="text-base font-bold text-white mt-2" data-i18n="edu4Title">دبلومة تطوير الواجهات الأمامية (Frontend Diploma)</h3>
+      <p class="text-xs text-slate-300 mt-0.5" data-i18n="edu4Sub">مركز Route IT للتدريب، مدينة نصر</p>
+      <p class="text-xs text-slate-300 mt-2" data-i18n="edu4Desc">تأسيس متقدم في React.js, Next.js, TypeScript, Tailwind CSS وبناء واجهات المستخدم التفاعلية.</p>
+     </div>
+    </div>
+   </div>
+
+  </section>
+
+  <!-- CLIENT TESTIMONIAL (Update client name/quote anytime as needed) -->
+  <section id="testimonial" class="lux-card rounded-3xl p-6 sm:p-10 border border-amber-400/25">
+   <blockquote class="max-w-3xl mx-auto text-center space-y-4">
+    <span class="inline-block text-xs font-mono uppercase text-amber-300 px-3 py-1 rounded-full bg-amber-500/10" data-i18n="testimEyebrow">CLIENT FEEDBACK · رأي العميل</span>
+    <p class="text-base sm:text-xl text-slate-100 leading-relaxed" data-i18n="testimQuote">"استلمنا متجر Black &amp; White كامل مع لوحة التحكم ونظام الكوبونات في 7 أسابيع بالظبط. فريقنا غير التقني بيعدّل البنرات والمنتجات والخصومات يومياً من غير ما نرجع للكود."</p>
+    <footer class="text-xs sm:text-sm font-semibold text-amber-300" data-i18n="testimAuthor">إدارة علامة Black &amp; White Streetwear · عميل مشروع التجارة الإلكترونية</footer>
+   </blockquote>
+  </section>
+
+  <!-- 6. DIRECT CONTACT HUB -->
+  <section id="contact" class="lux-glass rounded-3xl p-6 sm:p-10 border border-amber-400/35">
+   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- Contact Direct Channels (5 cols) -->
+    <div class="lg:col-span-5 space-y-6">
+     <div>
+      <span class="text-xs font-mono uppercase text-amber-300" data-i18n="contactEyebrow">CONTACT · تواصل مباشر</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1.5" data-i18n="contactHeading">لنبدأ العمل على مشروعك القادم</h2>
+      <p class="text-sm text-slate-300 mt-2" data-i18n="contactSub">
+       تواصل معي مباشرة عبر واتساب أو البريد الإلكتروني لمناقشة تفاصيل مشروعك أو فرص العمل.
+      </p>
+     </div>
+
+     <div class="space-y-3">
+      <!-- WhatsApp / Phone -->
+      <div class="lux-card p-4 rounded-2xl flex items-center justify-between gap-3">
+       <div class="min-w-0">
+        <div class="text-xs text-slate-300" data-i18n="lblPhone">هاتف / واتساب مباشر</div>
+        <div class="text-sm font-mono font-bold text-white mt-0.5 truncate" dir="ltr">+20 150 004 3512</div>
+       </div>
+       <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" data-copy="+201500043512" class="tap-target px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-slate-300 border border-white/10 transition" data-i18n="btnCopy">نسخ</button>
+        <a href="https://wa.me/201500043512" target="_blank" rel="noopener noreferrer" class="tap-target px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs transition">WhatsApp ↗</a>
+       </div>
+      </div>
+
+      <!-- Email -->
+      <div class="lux-card p-4 rounded-2xl flex items-center justify-between gap-3">
+       <div class="min-w-0">
+        <div class="text-xs text-slate-300" data-i18n="lblEmail">البريد الإلكتروني</div>
+        <div class="text-sm font-mono font-bold text-white mt-0.5 truncate" dir="ltr">eyad.g.saleh@gmail.com</div>
+       </div>
+       <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" data-copy="eyad.g.saleh@gmail.com" class="tap-target px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-slate-300 border border-white/10 transition" data-i18n="btnCopy">نسخ</button>
+        <a href="mailto:eyad.g.saleh@gmail.com" class="tap-target px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition" data-i18n="btnSendMail">إرسال</a>
+       </div>
+      </div>
+
+      <!-- LinkedIn -->
+      <div class="lux-card p-4 rounded-2xl flex items-center justify-between gap-3">
+       <div class="min-w-0">
+        <div class="text-xs text-slate-300">LinkedIn</div>
+        <div class="text-sm font-mono font-bold text-white mt-0.5 truncate" dir="ltr">linkedin.com/in/eyadgamal99</div>
+       </div>
+       <a href="https://linkedin.com/in/eyadgamal99" target="_blank" rel="noopener noreferrer" class="tap-target px-3.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 font-semibold text-xs transition shrink-0">LinkedIn ↗</a>
+      </div>
+
+      <!-- GitHub -->
+      <div class="lux-card p-4 rounded-2xl flex items-center justify-between gap-3">
+       <div class="min-w-0">
+        <div class="text-xs text-slate-300">GitHub</div>
+        <div class="text-sm font-mono font-bold text-white mt-0.5 truncate" dir="ltr">github.com/Eyad-Gamal</div>
+       </div>
+       <a href="https://github.com/Eyad-Gamal" target="_blank" rel="noopener noreferrer" class="tap-target px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-xs transition shrink-0">GitHub ↗</a>
+      </div>
+     </div>
+    </div>
+
+    <!-- Interactive Project Brief Form (7 cols) -->
+    <div class="lg:col-span-7 lux-card p-6 sm:p-8 rounded-2xl border border-white/15">
+     <h3 class="text-xl font-bold text-white mb-1" data-i18n="formTitle">أرسل تفاصيل مشروعك مباشرة</h3>
+     <p class="text-xs text-slate-300 mb-1" data-i18n="formSub">املأ البيانات التالية وسيتم تجهيز رسالة فورية عبر واتساب أو البريد الإلكتروني.</p>
+     <p class="text-xs text-amber-300 mb-6" data-i18n="formResponse">⏱ بردّ خلال 24 ساعة.</p>
+
+     <form id="contact-form" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+       <div>
+        <label for="client-name" class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="lblClientName">الاسم / اسم الشركة *</label>
+        <input id="client-name" type="text" required data-i18n-placeholder="phClientName" placeholder="أحمد محمود / اسم الشركة" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50" />
+       </div>
+       <div>
+        <label for="client-contact" class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="lblClientContact">رقم الهاتف أو البريد الإلكتروني *</label>
+        <input id="client-contact" type="text" required data-i18n-placeholder="phClientContact" placeholder="+20 10... / email@domain.com" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50" />
+       </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+       <div>
+        <label for="project-category" class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="lblProjCat">نوع المشروع المطلوب</label>
+        <select id="project-category" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50">
+         <option value="E-Commerce Platform" data-i18n="optCat1">منصة تجارة إلكترونية متكاملة (مثل Pinky Bunny / B&amp;W / فخم)</option>
+         <option value="Full-Stack SaaS / Web App" data-i18n="optCat2">تطبيق ويب / منصة SaaS متكاملة</option>
+         <option value="Backend API & Payment Integration" data-i18n="optCat3">تطوير Backend API وربط الدفع والشحن</option>
+         <option value="VPS Deployment & Docker Management" data-i18n="optCat4">إدارة خوادم VPS &amp; Docker وحل المشكلات</option>
+         <option value="Full-Time / Remote Opportunity" data-i18n="optCat5">فرصة عمل (Full-Time / Remote)</option>
+        </select>
+       </div>
+       <div>
+        <label for="project-budget" class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="lblTimeline">الجدول الزمني المتوقع</label>
+        <select id="project-budget" class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50">
+         <option value="Immediate Start" data-i18n="optTime1">البدء فوراً</option>
+         <option value="Within 2-4 Weeks" data-i18n="optTime2">خلال 2 إلى 4 أسابيع</option>
+         <option value="1-2 Months Full Delivery" data-i18n="optTime3">مشروع كامل (1 – 2 شهر)</option>
+         <option value="Long-term Collaboration" data-i18n="optTime4">تعاون تقني طويل الأمد</option>
+        </select>
+       </div>
+      </div>
+
+      <div>
+       <label for="project-details" class="block text-xs font-medium text-slate-300 mb-1.5" data-i18n="lblProjDetails">تفاصيل المشروع أو المتطلبات الأساسية *</label>
+       <textarea id="project-details" rows="4" required data-i18n-placeholder="phProjDetails" placeholder="اكتب فكرة مشروعك، بوابات الدفع المطلوبة، أو أي تفاصيل إضافية..." class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50"></textarea>
+      </div>
+
+      <div class="flex flex-wrap gap-3 pt-2">
+       <button type="submit" class="flex-1 gold-btn py-3.5 px-6 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+        <span data-i18n="btnSubmitWa">إرسال الطلب عبر واتساب</span> ↗
+       </button>
+       <button type="button" id="btn-submit-email" class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition" data-i18n="btnSubmitEmail">
+        إرسال عبر الإيميل
+       </button>
+       <button type="button" id="btn-copy-message" class="px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-semibold text-sm border border-white/10 transition" data-i18n="btnCopyMsg">
+        انسخ الرسالة
+       </button>
+      </div>
+      <p class="text-xs text-slate-300" data-i18n="copyMsgHint">مش عندك واتساب؟ انسخ الرسالة وابعتها من أي مكان.</p>
+     </form>
+    </div>
+
+   </div>
+  </section>
+
+ </main>
+
+ <!-- Footer -->
+ <footer class="border-t border-white/10 bg-black/90 py-6 px-4 sm:px-6">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+   <div class="flex items-center gap-3">
+    <img src="assets/logo.webp" width="28" height="28" loading="lazy" alt="EG Logo" class="w-7 h-7 rounded-lg border border-amber-400/40" />
+    <span data-i18n="footerCopy">© 2026 إياد جمال عبد الخالق خميس · جميع الحقوق محفوظة</span>
+   </div>
+   <div class="flex flex-wrap items-center gap-4 font-mono">
+    <a href="https://pinkbunny-new.onrender.com/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition">Pinky Bunny</a>
+    <a href="https://blackandwhite.live" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Black &amp; White</a>
+    <a href="https://fakhm-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">Fakhm</a>
+    <a href="https://github.com/Eyad-Gamal" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition">GitHub</a>
+    <a href="https://linkedin.com/in/eyadgamal99" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">LinkedIn</a>
+   </div>
+  </div>
+ </footer>
+
+ </div>
+
+ <!-- INTERACTIVE ARCHITECTURE BLUEPRINT MODAL -->
+ <div id="arch-modal" role="dialog" aria-modal="true" aria-labelledby="arch-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90">
+ <div class="lux-glass max-w-3xl w-full rounded-3xl p-6 sm:p-8 border border-amber-400/40 space-y-5 relative max-h-[90vh] overflow-y-auto">
+  <button id="btn-close-arch-modal" type="button" aria-label="Close" class="sticky top-0 float-left rtl:float-left ltr:float-right w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold">✕</button>
+  <div id="arch-modal-body" class="space-y-4">
+   <!-- Populated dynamically in currentLang -->
+  </div>
+ </div>
+ </div>
+
+ <!-- APPLICATION & THREE.JS SCRIPT -->
+ <script>
+ // 1. COMPLETE BILINGUAL DICTIONARY (AR / EN)
+ const i18nData = {
+  ar: {
+   brandName: 'إياد جمال',
+   brandSub: 'Full-Stack Web Developer',
+   navHome: 'الرئيسية',
+   navFlagship: 'أبرز المشاريع',
+   navProjects: 'معرض الأعمال',
+   navEstimator: 'تخطيط مشروعك',
+   navSkills: 'المهارات والخبرات',
+   navContact: 'تواصل معي',
+   navHireBtn: 'ابدأ مشروعك',
+   navAbout: 'نبذة عني',
+   navCvBtn: 'تحميل CV',
+   skipLink: 'تخطي إلى المحتوى',
+   ctaCv: 'تحميل السيرة الذاتية',
+   aboutEyebrow: 'ABOUT · نبذة عني',
+   aboutHeading: 'مين أنا وإيه اللي بدوّر عليه',
+   aboutP1: 'مطور Full-Stack من القاهرة، بشتغل على منصات تجارة إلكترونية حقيقية من أول تصميم قاعدة البيانات لحد السيرفر: 3 متاجر لايف حالياً، منها متجر بديره تقنياً وتشغيلياً من فبراير 2025.',
+   aboutP2: 'بدوّر على دور Backend أو Full-Stack (عن بُعد أو في القاهرة) أو مشاريع فريلانس لمتاجر محتاجة دفع وشحن وسيرفر مستقر. اللي بيميزني إني مش بسلّم كود وأمشي: بربط بوابات الدفع وشركات الشحن، وبدير الـ VPS، وبحل مشاكل الإنتاج لما تحصل.',
+   renderNote: '⏱ مستضاف على Render المجاني: أول فتح ممكن ياخد 30–50 ثانية.',
+   estEstimated: 'تقديري',
+   formResponse: '⏱ بردّ خلال 24 ساعة.',
+   btnCopyMsg: 'انسخ الرسالة',
+   copyMsgHint: 'مش عندك واتساب؟ انسخ الرسالة وابعتها من أي مكان.',
+   msgCopied: 'تم نسخ الرسالة',
+   usedIn: 'استخدمتها في:',
+   testimEyebrow: 'CLIENT FEEDBACK · رأي العميل',
+   testimQuote: '"استلمنا متجر Black & White كامل مع لوحة التحكم ونظام الكوبونات في 7 أسابيع بالظبط. فريقنا غير التقني بيعدّل البنرات والمنتجات والخصومات يومياً من غير ما نرجع للكود."',
+   testimAuthor: 'إدارة علامة Black & White Streetwear · عميل مشروع التجارة الإلكترونية',
+   heroBadge: 'متاح للمشاريع الحرة والعمل عن بُعد · القاهرة، مصر',
+   heroEyebrow: 'EYAD GAMAL · FULL-STACK WEB DEVELOPER',
+   heroTitle1: 'تطوير منصات تجارة إلكترونية',
+   heroTitle2: 'وأنظمة ويب متكاملة فائقة الأداء',
+   heroDesc: 'مطور Full-Stack متخصص في بناء الأنظمة الخلفية باستخدام Laravel 12 و Node.js / Express مع واجهات React و Next.js. أصمم قواعد بيانات مصممة لدعم أكثر من 100 ألف مستخدم، وأربط بوابات الدفع الإلكتروني وشركات الشحن، وأدير خوادم الإنتاج (Linux VPS & Docker) لتسليم مشاريع مستقرة وجاهزة للنمو.',
+   ctaFlagship: 'استكشف أبرز المشاريع',
+   ctaEstimator: 'خطط لمشروعك الآن',
+   metric1: 'مصممة لدعم 100 ألف+ عميل مسجل',
+   metric2Val: '3 متاجر',
+   metric2: 'متاجر لايف في بيئة الإنتاج',
+   metric3Val: '7 مطورين',
+   metric3: 'قيادة فريق تطوير SaaS',
+   metric4Val: '7 أسابيع',
+   metric4: 'تسليم Black & White كاملاً',
+   cardName: 'إياد جمال عبد الخالق',
+   cardRole: 'Full-Stack Developer & Technical Operations Manager',
+   cardHireBtn: 'تواصل الآن',
+   flagshipEyebrow: 'FEATURED CASE STUDIES · دراسات حالة حقيقية',
+   flagshipHeading: 'أبرز المشاريع: Pinky Bunny & Black & White & فخم',
+   flagshipSub: 'منصات تجارة إلكترونية حية بالكامل صُممت وبُنيت من قاعدة البيانات وحتى خوادم الإنتاج والربط اللوجستي.',
+   pbPeriodRole: 'فبراير 2025 – الآن · Full-Stack Developer & Technical Operations Manager',
+   pbKpi1: 'مصممة لدعم العملاء المسجلين',
+   pbKpi2: 'منتج بالكتالوج الحي',
+   pbKpi3Val: '4 طرق دفع',
+   pbKpi3: 'InstaPay & V-Cash',
+   visitPinkBunny: 'زيارة الموقع الحي (pinkbunny-new.onrender.com)',
+   btnInspectArchPB: 'عرض المخطط المعماري وخط سير الطلبات',
+   pbBadgeRole: 'تطوير متكامل وإدارة تشغيل',
+   pbOverviewText: 'بناء وإدارة منصة تجارة إلكترونية ثنائية اللغة (عربي / إنجليزي) مبنية على Laravel 12، بكتالوج يضم أكثر من 500 منتج، ومصممة معمارياً لدعم أكثر من 100,000 عميل مسجل.',
+   pbPayBullet2: 'عملية دفع متعددة الخطوات تدعم InstaPay، وVodafone Cash، والبطاقات البنكية، والدفع عند الاستلام (COD) مع مصادقة Email OTP.',
+   pbPayBullet3: 'ربط API مع شركة الشحن لإرسال الطلبات تلقائياً للمخزن والمندوب وإرسال إشعارات تأكيد الاستلام للعملاء.',
+   pbDevopsBullet1: 'إدارة خادم Hostinger VPS (Ubuntu, CloudPanel, Nginx, Supervisor, MySQL, PHP 8.4) وحل مشكلة WebSocket Timeout في حاوية Docker Evolution API.',
+   bwPeriodRole: 'مايو – يونيو 2026 · مشروع عميل · Full-Stack Developer',
+   bwBadgeArch: 'معمارية 3 مستودعات',
+   bwOverviewText: 'بناء وإطلاق منصة تجارة إلكترونية متكاملة لعلامة أزياء Streetwear (واجهة خلفية Node.js / Express + واجهة متجر React + لوحة تحكم React Admin)، تدير كتالوج حي يضم 85 منتجاً، وتم تسليمها بالكامل خلال 7 أسابيع.',
+   bwBullet1: 'فصل معماري كامل عبر 3 مستودعات مستقلة بين واجهة المتجر ولوحة الإدارة والـ API.',
+   bwCmsBullet1: 'طبقة CMS حية تمكّن الإدارة غير التقنية من تحديث بنرات ومحتوى واجهة المتجر مباشرة بدون تعديل الكود.',
+   bwCmsBullet2: 'محرك كوبونات خصم متكامل يدعم النسب المئوية والقيم الثابتة وشروط الاستخدام مع إشعارات البريد.',
+   bwKpi1: 'منتج أزياء حي',
+   bwKpi2Val: '7 أسابيع',
+   bwKpi2: 'تسليم كامل للمشروع',
+   bwKpi3: 'تحكم فوري بالمحتوى',
+   visitBW: 'زيارة المتجر الحي (blackandwhite.live)',
+   btnInspectArchBW: 'عرض المخطط المعماري للمستودعات الثلاثة',
+   fkPeriodRole: 'نوفمبر 2025 – يناير 2026 · Full-Stack MERN Developer · متجر عطور فاخرة',
+   fkHeadingTitle: 'Fakhm (فخم) — Luxury Perfumes & Fragrances',
+   fkKpi1: 'ثنائي اللغة i18next',
+   fkKpi2: 'محرك أكواد خصم',
+   fkKpi3: 'إدارة كاملة للمتجر',
+   visitFakhm: 'زيارة متجر فخم الحي (fakhm-frontend.onrender.com)',
+   btnInspectArchFK: 'عرض المخطط المعماري لمنصة فخم (MERN & Admin)',
+   fkOverviewText: 'منصة تجارة إلكترونية مخصصة للعطور الشرقية والفرنسية، مصممة باللونين الأسود والذهبي ومبنية باستخدام MERN Stack مع دعم كامل للغتين العربية والإنجليزية عبر react-i18next.',
+   fkBullet2: 'ربط سحابي كامل مع Cloudinary لمعالجة وتخزين صور المنتجات عالية الدقة.',
+   fkFeatBullet1: 'محرك أكواد خصم ديناميكي (PromoCode System) يدعم الخصومات بالنسب المئوية أو القيم الثابتة لحظياً.',
+   fkArchBullet2: 'لوحة تحكم إدارية مستقلة للتحكم في العطور والتصنيفات وأكواد الخصم مع ربط الطلبات عبر WhatsApp.',
+   galleryEyebrow: 'MORE PROJECTS · مشاريع أخرى',
+   galleryHeading: 'مشاريع أخرى',
+   filterAll: 'الكل',
+   filterFullstack: 'Full-Stack & E-Commerce',
+   filterSaas: 'قيادة فرق SaaS & AI',
+   filterFrontend: 'واجهات React',
+   trustEyebrow: 'PROJECT ARCHITECTURE PLANNER · تخطيط المشروع',
+   trustHeading: 'حدّد متطلبات مشروعك واحصل على خطة تنفيذ واضحة',
+   trustDesc: 'اختر نوع المنصة والمميزات المطلوبة لترى البنية التقنية المقترحة والجدول الزمني للتسليم من مرحلة قاعدة البيانات وحتى الإطلاق على السيرفر.',
+   estStep1: '1. اختر نوع المنصة أو المشروع:',
+   estType1Title: 'منصة تجارة إلكترونية متكاملة',
+   estType1Sub: 'متجر + لوحة تحكم CMS + بوابات دفع وشحن',
+   estType2Title: 'نظام SaaS أو منصة ذكاء اصطناعي',
+   estType2Sub: 'معمارية قابلة للتوسع + صلاحيات متعددة',
+   estType3Title: 'تطوير Backend API وربط الدفع والشحن',
+   estType3Sub: 'Laravel 12 أو Node.js/Express + قواعد بيانات',
+   estType4Title: 'إدارة خوادم VPS & Docker وحل الأعطال',
+   estType4Sub: 'Nginx, CloudPanel, Supervisor, Evolution API',
+   estStep2: '2. اختر الإضافات والتكاملات المطلوبة:',
+   addonPay: '✓ بوابات الدفع (InstaPay / Vodafone Cash / Cards)',
+   addonShip: '✓ ربط API شركات الشحن وتتبع الطلبات',
+   addonWa: '+ إشعارات WhatsApp (Docker Evolution API)',
+   addonCms: '✓ لوحة تحكم Admin CMS وكوبونات خصم',
+   addonBi: '+ دعم ثنائي اللغة (عربي / إنجليزي)',
+   estBlueprintTag: 'المخطط المقترح',
+   estStackLabel: 'البنية التقنية المقترحة:',
+   estDeliverablesLabel: 'مخرجات التنفيذ الأساسية:',
+   estGuarantee: 'التزام كامل بتسليم كود منظم وموثق على GitHub، وتأمين عمليات الدفع والمصادقة، ورفع المشروع فعلياً على خادم الإنتاج.',
+   btnSendEstWa: 'إرسال هذه الخطة عبر واتساب لبدء التنفيذ',
+   skillsEyebrow: 'TECHNICAL SKILLS · المهارات التقنية',
+   skillsHeading: 'التقنيات وأدوات العمل',
+   skillTabBackend: 'Back-End & Databases',
+   skillTabFrontend: 'Front-End',
+   skillTabDevops: 'DevOps & VPS',
+   skillTabAi: 'Workflow & Leadership',
+   eduEyebrow: 'EDUCATION & CERTIFICATIONS · التعليم والشهادات',
+   eduHeading: 'التأهيل الأكاديمي والاعتمادات',
+   edu1Badge: 'متوقع 2027',
+   edu1Title: 'بكالوريوس علوم الحاسب',
+   edu1Sub: 'أكاديمية القاهرة الجديدة، التجمع الخامس',
+   edu1Desc: 'قائد فريق مشروع التخرج (7 مطورين) لبناء منصة مُستوى (Mostawa) السحابية المدعومة بالذكاء الاصطناعي.',
+   edu2Badge: 'مكتمل',
+   edu2Title: 'دورة Full-Stack Laravel الاحترافية',
+   edu2Sub: 'معهد تكنولوجيا المعلومات (ITI)',
+   edu2Desc: 'تعمق احترافي في معمارية Laravel، أمن المعلومات، وبناء تطبيقات الويب القياسية.',
+   edu3Badge: 'أبريل 2026',
+   edu3Title: 'تعلم الآلة لتحليل البيانات (Machine Learning)',
+   edu3Sub: 'المعهد القومي للاتصالات (NTI) | كرياتيفا الجيزة',
+   edu3Desc: 'تحليل البيانات وتطبيقات تعلم الآلة لدعم الأنظمة الذكية.',
+   edu4Badge: '2025',
+   edu4Title: 'دبلومة تطوير الواجهات الأمامية (Frontend Diploma)',
+   edu4Sub: 'مركز Route IT للتدريب، مدينة نصر',
+   edu4Desc: 'تأسيس متقدم في React.js, Next.js, TypeScript, Tailwind CSS وبناء واجهات المستخدم التفاعلية.',
+   contactEyebrow: 'CONTACT · تواصل مباشر',
+   contactHeading: 'لنبدأ العمل على مشروعك القادم',
+   contactSub: 'تواصل معي مباشرة عبر واتساب أو البريد الإلكتروني لمناقشة تفاصيل مشروعك أو فرص العمل.',
+   lblPhone: 'هاتف / واتساب مباشر',
+   lblEmail: 'البريد الإلكتروني',
+   btnCopy: 'نسخ',
+   btnSendMail: 'إرسال',
+   formTitle: 'أرسل تفاصيل مشروعك مباشرة',
+   formSub: 'املأ البيانات التالية وسيتم تجهيز رسالة فورية عبر واتساب أو البريد الإلكتروني.',
+   lblClientName: 'الاسم / اسم الشركة *',
+   phClientName: 'أحمد محمود / اسم الشركة',
+   lblClientContact: 'رقم الهاتف أو البريد الإلكتروني *',
+   phClientContact: '+20 10... / email@domain.com',
+   lblProjCat: 'نوع المشروع المطلوب',
+   optCat1: 'منصة تجارة إلكترونية متكاملة (مثل Pinky Bunny / B&W / فخم)',
+   optCat2: 'تطبيق ويب / منصة SaaS متكاملة',
+   optCat3: 'تطوير Backend API وربط الدفع والشحن',
+   optCat4: 'إدارة خوادم VPS & Docker وحل المشكلات',
+   optCat5: 'فرصة عمل (Full-Time / Remote)',
+   lblTimeline: 'الجدول الزمني المتوقع',
+   optTime1: 'البدء فوراً',
+   optTime2: 'خلال 2 إلى 4 أسابيع',
+   optTime3: 'مشروع كامل (1 – 2 شهر)',
+   optTime4: 'تعاون تقني طويل الأمد',
+   lblProjDetails: 'تفاصيل المشروع أو المتطلبات الأساسية *',
+   phProjDetails: 'اكتب فكرة مشروعك، بوابات الدفع المطلوبة، أو أي تفاصيل إضافية...',
+   btnSubmitWa: 'إرسال الطلب عبر واتساب',
+   btnSubmitEmail: 'إرسال عبر الإيميل',
+   footerCopy: '© 2026 إياد جمال عبد الخالق خميس · جميع الحقوق محفوظة'
+  },
+  en: {
+   brandName: 'Eyad Gamal',
+   brandSub: 'Full-Stack Web Developer',
+   navHome: 'Home',
+   navFlagship: 'Featured Work',
+   navProjects: 'All Projects',
+   navEstimator: 'Project Planner',
+   navSkills: 'Skills & Education',
+   navContact: 'Contact',
+   navHireBtn: 'Start a Project',
+   navAbout: 'About',
+   navCvBtn: 'Download CV',
+   skipLink: 'Skip to content',
+   ctaCv: 'Download CV',
+   aboutEyebrow: 'ABOUT',
+   aboutHeading: 'Who I Am & What I’m Looking For',
+   aboutP1: 'Cairo-based Full-Stack Developer working on real e-commerce platforms from database design to the production server: 3 live stores today, including one I have run technically and operationally since February 2025.',
+   aboutP2: 'I’m looking for a Backend or Full-Stack role (remote or in Cairo) and freelance work for stores that need payments, shipping, and a stable server. What sets me apart: I don’t hand over code and disappear. I wire up payment gateways and couriers, manage the VPS, and fix production issues when they happen.',
+   renderNote: '⏱ Hosted on Render’s free tier: the first load can take 30–50 seconds.',
+   estEstimated: 'Estimated',
+   formResponse: '⏱ I reply within 24 hours.',
+   btnCopyMsg: 'Copy Message',
+   copyMsgHint: 'No WhatsApp? Copy the message and send it from anywhere.',
+   msgCopied: 'Message copied',
+   usedIn: 'Used in:',
+   testimEyebrow: 'CLIENT FEEDBACK',
+   testimQuote: '"Eyad delivered the complete Black & White storefront, admin CMS, and coupon engine within 7 weeks. Our non-technical team updates banners, products, and promos daily without touching code."',
+   testimAuthor: 'Black & White Streetwear Management · E-Commerce Client',
+   heroBadge: 'Available for Remote & Freelance Projects · Cairo, Egypt',
+   heroEyebrow: 'EYAD GAMAL · FULL-STACK WEB DEVELOPER',
+   heroTitle1: 'Building Scalable E‑Commerce Platforms',
+   heroTitle2: '& High-Performance Web Systems',
+   heroDesc: 'Backend-focused Full-Stack Web Developer specializing in Laravel 12 / PHP and Node.js / Express with React and Next.js interfaces. Experienced in designing database schemas built to support 100K+ users, integrating multi-method payment & shipping APIs, and managing production Linux VPS & Docker infrastructure.',
+   ctaFlagship: 'Explore Featured Projects',
+   ctaEstimator: 'Interactive Project Planner',
+   metric1: 'Built to Support Registered Customers',
+   metric2Val: '3 Stores',
+   metric2: 'Live Stores in Production',
+   metric3Val: '7 Developers',
+   metric3: 'SaaS Team Leadership',
+   metric4Val: '7 Weeks',
+   metric4: 'Black & White Full Delivery',
+   cardName: 'Eyad Gamal Abd El Khalek',
+   cardRole: 'Full-Stack Developer & Technical Operations Manager',
+   cardHireBtn: 'Hire Me',
+   flagshipEyebrow: 'FEATURED PRODUCTION CASE STUDIES',
+   flagshipHeading: 'Flagship Works: Pinky Bunny, Black & White & Fakhm',
+   flagshipSub: 'End-to-end e-commerce ecosystems architected from database schema to live server deployment and automated logistics.',
+   pbPeriodRole: 'Feb 2025 – Present · Full-Stack Developer & Technical Operations Manager',
+   pbKpi1: 'Built to Support (Customers)',
+   pbKpi2: 'Live Catalog Products',
+   pbKpi3Val: '4 Gateways',
+   pbKpi3: 'InstaPay, V-Cash, Card, COD',
+   visitPinkBunny: 'Visit Live Store (pinkbunny-new.onrender.com)',
+   btnInspectArchPB: 'View System Architecture & Order Pipeline',
+   pbBadgeRole: 'Full-Stack & Technical Operations',
+   pbOverviewText: 'Built and manage a bilingual (Arabic/English) e-commerce platform on Laravel 12 with 500+ products, architected to support 100,000+ registered customers.',
+   pbPayBullet2: 'Multi-step checkout supporting InstaPay, Vodafone Cash, bank cards, and Cash-on-Delivery (COD) with Email OTP authentication.',
+   pbPayBullet3: 'Automated shipping-company API integration that forwards orders to warehouse/courier and relays pickup confirmations.',
+   pbDevopsBullet1: 'Administered Hostinger VPS (Ubuntu, CloudPanel, Nginx, Supervisor, MySQL, PHP 8.4) and resolved a WebSocket timeout in Dockerized Evolution API.',
+   bwPeriodRole: 'May – Jun 2026 · Client Project · Full-Stack Developer',
+   bwBadgeArch: '3-Repo Architecture',
+   bwOverviewText: 'Built and deployed a full-stack streetwear e-commerce platform (Node.js/Express backend, React storefront, and React admin panel) managing a live catalog of 85 products, delivered end-to-end within 7 weeks.',
+   bwBullet1: 'Clean separation across 3 independent repositories: customer storefront, admin dashboard, and RESTful backend API.',
+   bwCmsBullet1: 'Live CMS layer enabling non-technical staff to update storefront banners and content without code deployments.',
+   bwCmsBullet2: 'Custom discount coupon engine supporting percentage and fixed-amount promotional rules with real-time email alerts.',
+   bwKpi1: 'Live Fashion Products',
+   bwKpi2Val: '7 Weeks',
+   bwKpi2: 'End-to-End Delivery',
+   bwKpi3: 'Live Storefront Control',
+   visitBW: 'Visit Live Storefront (blackandwhite.live)',
+   btnInspectArchBW: 'View 3-Tier Architecture Blueprint',
+   fkPeriodRole: 'Nov 2025 – Jan 2026 · Full-Stack MERN Developer · Luxury Fragrance Platform',
+   fkHeadingTitle: 'Fakhm — Luxury Perfumes & Fragrances Store',
+   fkKpi1: 'Bilingual i18next',
+   fkKpi2: 'PromoCode Engine',
+   fkKpi3: 'Full Admin Control',
+   visitFakhm: 'Visit Fakhm Live Store (fakhm-frontend.onrender.com)',
+   btnInspectArchFK: 'View Fakhm MERN & Admin Architecture Blueprint',
+   fkOverviewText: 'Luxury fragrance e-commerce platform engineered on the MERN stack with full bilingual (Arabic/English) internationalization via react-i18next.',
+   fkBullet2: 'Integrated Cloudinary CDN pipeline for high-resolution product imagery.',
+   fkFeatBullet1: 'Dynamic PromoCode engine supporting percentage-based and fixed-amount discount rules.',
+   fkArchBullet2: 'Dedicated Admin Panel repository for managing fragrances, categories, promo codes, and WhatsApp order flows.',
+   galleryEyebrow: 'MORE PROJECTS',
+   galleryHeading: 'More Projects',
+   filterAll: 'All',
+   filterFullstack: 'Full-Stack & E-Commerce',
+   filterSaas: 'SaaS & AI Leadership',
+   filterFrontend: 'React Front-End',
+   trustEyebrow: 'PROJECT ARCHITECTURE PLANNER',
+   trustHeading: 'Configure Your Project Scope & Delivery Plan',
+   trustDesc: 'Select your platform type and required integrations to preview the recommended technical stack and delivery timeline.',
+   estStep1: '1. Select Platform Type:',
+   estType1Title: 'Full-Stack E-Commerce Platform',
+   estType1Sub: 'Storefront + Admin CMS + Payment & Shipping APIs',
+   estType2Title: 'SaaS or AI-Integrated Web Platform',
+   estType2Sub: 'Scalable multi-role architecture + AI workflows',
+   estType3Title: 'Backend API & Gateway Integration',
+   estType3Sub: 'Laravel 12 or Node.js/Express + Database Design',
+   estType4Title: 'Linux VPS, Docker & Server Administration',
+   estType4Sub: 'Nginx, CloudPanel, Supervisor, Evolution API',
+   estStep2: '2. Select Required Integrations:',
+   addonPay: '✓ Multi-Method Checkout (InstaPay / Vodafone Cash / Cards)',
+   addonShip: '✓ Automated Courier API & Order Tracking',
+   addonWa: '+ WhatsApp Notifications (Docker Evolution API)',
+   addonCms: '✓ Custom Admin CMS & Coupon Engine',
+   addonBi: '+ Bilingual Arabic/English (RTL & LTR) Support',
+   estBlueprintTag: 'RECOMMENDED PLAN',
+   estStackLabel: 'Recommended Technical Stack:',
+   estDeliverablesLabel: 'Core Engineering Deliverables:',
+   estGuarantee: 'Full commitment to clean, documented GitHub repositories, secure authentication & payment flows, and live production server deployment.',
+   btnSendEstWa: 'Send This Plan via WhatsApp',
+   skillsEyebrow: 'TECHNICAL SKILLS',
+   skillsHeading: 'Core Technologies & Stack',
+   skillTabBackend: 'Back-End & Databases',
+   skillTabFrontend: 'Front-End',
+   skillTabDevops: 'DevOps & VPS',
+   skillTabAi: 'Workflow & Leadership',
+   eduEyebrow: 'EDUCATION & CERTIFICATIONS',
+   eduHeading: 'Academic Credentials & Training',
+   edu1Badge: 'Expected 2027',
+   edu1Title: 'Bachelor of Computer Science',
+   edu1Sub: 'New Cairo Academy, Fifth Settlement',
+   edu1Desc: 'Team Lead of a 7-developer cross-functional team building Mostawa, an AI-integrated educational SaaS platform.',
+   edu2Badge: 'Completed',
+   edu2Title: 'Professional Full-Stack Laravel Course',
+   edu2Sub: 'Information Technology Institute (ITI)',
+   edu2Desc: 'Advanced training in Laravel architecture, security best practices, and scalable web engineering.',
+   edu3Badge: 'Apr 2026',
+   edu3Title: 'Machine Learning for Data Analysis',
+   edu3Sub: 'National Telecommunication Institute (NTI) | Creativa Giza',
+   edu3Desc: 'Data analysis and machine learning foundations for intelligent applications.',
+   edu4Badge: '2025',
+   edu4Title: 'Frontend Development Diploma',
+   edu4Sub: 'Route IT Training Center, Nasr City',
+   edu4Desc: 'Comprehensive training in React.js, Next.js, TypeScript, Tailwind CSS, and modern UI engineering.',
+   contactEyebrow: 'DIRECT CONTACT',
+   contactHeading: 'Let’s Build Your Next Project',
+   contactSub: 'Reach out directly via WhatsApp or email to discuss your project requirements or collaboration opportunities.',
+   lblPhone: 'Direct Phone / WhatsApp',
+   lblEmail: 'Email Address',
+   btnCopy: 'Copy',
+   btnSendMail: 'Email',
+   formTitle: 'Send Your Project Brief Directly',
+   formSub: 'Fill out the fields below to launch a pre-formatted WhatsApp or Email message immediately.',
+   lblClientName: 'Your Name / Company *',
+   phClientName: 'John Doe / Company Name',
+   lblClientContact: 'Phone or Email *',
+   phClientContact: '+20 10... / email@domain.com',
+   lblProjCat: 'Project Category',
+   optCat1: 'Full-Stack E-Commerce Platform (Like Pinky Bunny / B&W / Fakhm)',
+   optCat2: 'SaaS Platform / Custom Web Application',
+   optCat3: 'Backend API & Payment/Courier Integration',
+   optCat4: 'Linux VPS Deployment & Docker Administration',
+   optCat5: 'Full-Time / Remote Role Inquiry',
+   lblTimeline: 'Target Timeline',
+   optTime1: 'Immediate Start',
+   optTime2: 'Within 2–4 Weeks',
+   optTime3: 'Full Project (1–2 Months)',
+   optTime4: 'Long-Term Technical Partnership',
+   lblProjDetails: 'Project Goals & Key Requirements *',
+   phProjDetails: 'Describe your project scope, required payment gateways, or key features...',
+   btnSubmitWa: 'Send Brief via WhatsApp',
+   btnSubmitEmail: 'Send via Email',
+   footerCopy: '© 2026 Eyad Gamal Abd El Khalek Khamis · All rights reserved'
+  }
+ };
+
+ // Language: saved choice > browser language > English
+ let savedLang = null;
+ try { savedLang = localStorage.getItem('lang'); } catch (e) {}
+ let currentLang = (savedLang === 'ar' || savedLang === 'en')
+  ? savedLang
+  : ((navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en');
+
+ // 2. PROJECTS DATA
+ // The first three are shown as flagship case studies; the gallery shows the rest.
+ // NOTE: keep every Tailwind class written out in full (no string concatenation) so the build can find it.
+ const projectsData = [
+  {
+   id: 'pinkbunny',
+   category: 'fullstack',
+   periodAr: 'فبراير 2025 – الآن',
+   periodEn: 'Feb 2025 – Present',
+   badge: 'PINKY BUNNY · LIVE',
+   cardBorder: 'border-pink-500/30 hover:border-pink-500/60',
+   badgeStyle: 'bg-pink-500/20 text-pink-300 border-pink-500/40',
+   roleColor: 'text-pink-400',
+   btnStyle: 'bg-pink-600 hover:bg-pink-500 text-white',
+   titleAr: 'Pinky Bunny Store & Dasta Market',
+   titleEn: 'Pinky Bunny Store & Dasta Market',
+   roleAr: 'Full-Stack Developer & Technical Operations Manager',
+   roleEn: 'Full-Stack Developer & Technical Operations Manager',
+   descAr: 'منصة تجارة إلكترونية ثنائية اللغة بـ Laravel 12 بكتالوج +500 منتج، ومصممة لدعم +100,000 عميل مسجل، مع مصادقة Email OTP ودفع InstaPay و Vodafone Cash وربط API الشحن ونشر على VPS و Render.',
+   descEn: 'Bilingual Laravel 12 e-commerce platform with 500+ products, architected to support 100,000+ registered customers, with Email OTP auth, InstaPay/Vodafone Cash checkout, courier API pipeline, and VPS/Render deployment.',
+   stack: ['Laravel 12', 'PHP 8.4', 'MySQL', 'Render & VPS', 'Docker', 'Evolution API'],
+   liveUrl: 'https://pinkbunny-new.onrender.com/',
+   repos: [{ label: 'GitHub Repo', url: 'https://github.com/Eyad-Gamal/pinkbunny_new' }]
+  },
+  {
+   id: 'blackwhite',
+   category: 'fullstack',
+   periodAr: 'مايو – يونيو 2026',
+   periodEn: 'May – Jun 2026',
+   badge: 'BLACK & WHITE · LIVE',
+   cardBorder: 'border-white/25 hover:border-white/60',
+   badgeStyle: 'bg-white text-black border-white',
+   roleColor: 'text-slate-200',
+   btnStyle: 'bg-white hover:bg-slate-200 text-black',
+   titleAr: 'Black & White — Streetwear E-Commerce',
+   titleEn: 'Black & White — Streetwear E-Commerce',
+   roleAr: 'Full-Stack Developer (Client Project)',
+   roleEn: 'Full-Stack Developer (Client Project)',
+   descAr: 'منصة أزياء Streetwear متكاملة (Node.js/Express + React Storefront + React Admin Panel) تدير 85 منتجاً حياً مع محرك كوبونات خصم وطبقة CMS حية، تم تسليمها في 7 أسابيع.',
+   descEn: 'Streetwear e-commerce platform (Node.js/Express backend, React storefront, React admin dashboard) managing 85 live products with a coupon engine and live CMS layer, delivered in 7 weeks.',
+   stack: ['Node.js', 'Express', 'MongoDB', 'React.js', 'Admin CMS', 'Coupon Engine'],
+   liveUrl: 'https://blackandwhite.live',
+   repos: [
+    { label: 'Backend', url: 'https://github.com/Eyad-Gamal/black-white-backend' },
+    { label: 'Frontend', url: 'https://github.com/Eyad-Gamal/black-white-frontend' },
+    { label: 'Admin', url: 'https://github.com/Eyad-Gamal/black-white-adminpanel' }
+   ]
+  },
+  {
+   id: 'fakhm',
+   category: 'fullstack',
+   periodAr: 'نوفمبر 2025 – يناير 2026',
+   periodEn: 'Nov 2025 – Jan 2026',
+   badge: 'FAKHM · LIVE',
+   cardBorder: 'border-amber-500/35 hover:border-amber-400/70',
+   badgeStyle: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+   roleColor: 'text-amber-300',
+   btnStyle: 'bg-amber-400 hover:bg-amber-300 text-black',
+   titleAr: 'Fakhm (فخم) — متجر العطور الفاخرة',
+   titleEn: 'Fakhm — Luxury Perfumes Store',
+   roleAr: 'Full-Stack MERN Developer',
+   roleEn: 'Full-Stack MERN Developer',
+   descAr: 'متجر عطور فاخر مبني بـ MERN Stack (React + Vite, Node.js, Express, MongoDB Atlas, Cloudinary) يدعم العربية والإنجليزية ومحرك أكواد خصم ولوحة تحكم.',
+   descEn: 'Luxury fragrance store built on the MERN stack (React + Vite, Node.js, Express, MongoDB Atlas, Cloudinary) with bilingual i18next, a PromoCode engine, and an admin dashboard.',
+   stack: ['React & Vite', 'Node.js & Express', 'MongoDB Atlas', 'Cloudinary', 'react-i18next'],
+   liveUrl: 'https://fakhm-frontend.onrender.com/',
+   repos: [
+    { label: 'Main Repo', url: 'https://github.com/Eyad-Gamal/fakhm' },
+    { label: 'Admin Repo', url: 'https://github.com/Eyad-Gamal/fakhm-adminpanel' }
+   ]
+  },
+  {
+   id: 'saas-grad',
+   category: 'saas',
+   featured: true,
+   inProgress: true,
+   archKey: 'mostawa',
+   image: 'assets/mostawa-preview.webp',
+   imageAltAr: 'نظرة عامة على وحدات منصة مُستوى',
+   imageAltEn: 'Mostawa module overview',
+   periodAr: '2026 – الآن',
+   periodEn: '2026 – Present',
+   badge: 'TEAM LEAD · 7 DEVS',
+   cardBorder: 'border-amber-400/40 hover:border-amber-400/70',
+   badgeStyle: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+   roleColor: 'text-amber-300',
+   btnStyle: 'bg-amber-400 hover:bg-amber-300 text-black',
+   titleAr: 'منصة مُستوى (Mostawa) — نظام SaaS تعليمي ذكي',
+   titleEn: 'Mostawa — AI Educational SaaS Platform',
+   roleAr: 'Team Lead — قيادة فريق من 7 مطورين',
+   roleEn: 'Team Lead — Leading 7 Developers',
+   descAr: 'بقود فريق من 7 مطورين (مشروع التخرج) لبناء منصة SaaS تعليمية بتربط الطالب وولي الأمر والمعلم والإدارة، فيها حضور بـ Dynamic QR وتنبؤ مبكر بالتعثر الأكاديمي. بوزّع المهام، وبراجع الكود، وبحدد المعمارية بين الويب والموبايل والـ AI.',
+   descEn: 'Leading a 7-developer graduation-project team building an educational SaaS that connects students, parents, teachers, and admins, with Dynamic QR attendance and early academic-risk prediction. I split the work, review code, and own the architecture across web, mobile, and AI services.',
+   stack: ['Laravel & MySQL', 'React & Next.js', 'Flutter', 'Python AI', 'Team Leadership'],
+   liveUrl: '',
+   // TODO: replace with the dedicated repo or demo URL once public
+   repos: [{ label: 'GitHub', url: 'https://github.com/Eyad-Gamal' }]
+  },
+  {
+   id: 'freshcart',
+   category: 'frontend',
+   periodAr: '2025',
+   periodEn: '2025',
+   badge: 'FRESH CART · REACT',
+   cardBorder: 'border-white/15 hover:border-white/40',
+   badgeStyle: 'bg-white/10 text-slate-200 border-white/20',
+   roleColor: 'text-slate-300',
+   btnStyle: 'bg-white hover:bg-slate-200 text-black',
+   titleAr: 'Fresh Cart — تطبيق تجارة إلكترونية',
+   titleEn: 'Fresh Cart — React E-Commerce App',
+   roleAr: 'Front-End Developer',
+   roleEn: 'Front-End Developer',
+   descAr: 'متجر React شغال على REST API حقيقي، بيستخدم React Query لتخزين بيانات المنتجات مؤقتاً علشان التنقل بين الصفحات ما يعيدش التحميل كل مرة.',
+   descEn: 'React storefront running on a live REST API, using React Query to cache product data so moving between pages doesn’t refetch it every time.',
+   stack: ['React.js', 'React Query', 'Axios', 'React Router'],
+   liveUrl: 'https://e-commerce-six-eta-63.vercel.app/login',
+   repos: [{ label: 'GitHub', url: 'https://github.com/Eyad-Gamal' }]
+  }
+ ];
+
+ const featuredIds = ['pinkbunny', 'blackwhite', 'fakhm'];
+
+ // 3. SKILLS DATA (no self-rated percentages; each skill lists where it was used)
+ const skillsData = {
+  backend: [
+   { name: 'Laravel 12 & PHP 8.4', noteAr: 'مصادقة OTP، ودفع متعدد الخطوات، وربط API الشحن', noteEn: 'OTP auth, multi-step checkout, courier API integration', usedIn: 'Pinky Bunny, Dasta Market' },
+   { name: 'Node.js & Express', noteAr: 'REST APIs للمتاجر ولوحات التحكم ومحرك الكوبونات', noteEn: 'REST APIs for storefronts, admin panels, and coupon engines', usedIn: 'Black & White, Fakhm' },
+   { name: 'MySQL', noteAr: 'تصميم الجداول والعلاقات لكتالوج +500 منتج والطلبات', noteEn: 'Relational schema for a 500+ product catalog and orders', usedIn: 'Pinky Bunny, Dasta Market' },
+   { name: 'MongoDB & Mongoose', noteAr: 'نمذجة المنتجات والطلبات والكوبونات', noteEn: 'Modeling products, orders, and coupons', usedIn: 'Black & White, Fakhm' }
+  ],
+  frontend: [
+   { name: 'React & Vite', noteAr: 'واجهات المتاجر ولوحات التحكم', noteEn: 'Storefronts and admin dashboards', usedIn: 'Black & White, Fakhm, Fresh Cart' },
+   { name: 'Next.js', noteAr: 'بوابات الويب لمنصة SaaS', noteEn: 'Web portals for a SaaS platform', usedIn: 'Mostawa' },
+   { name: 'React Query & i18next', noteAr: 'تخزين بيانات الـ API مؤقتاً وواجهات ثنائية اللغة', noteEn: 'API data caching and bilingual interfaces', usedIn: 'Fresh Cart, Fakhm' },
+   { name: 'Tailwind CSS', noteAr: 'واجهات متجاوبة تدعم RTL و LTR', noteEn: 'Responsive RTL/LTR interfaces', usedIn: 'Fakhm, this portfolio' }
+  ],
+  devops: [
+   { name: 'Linux VPS (Ubuntu, CloudPanel, Nginx, Supervisor)', noteAr: 'إدارة خادم الإنتاج وضبط PHP 8.4 و MySQL و SSL', noteEn: 'Running the production server: PHP 8.4, MySQL, SSL', usedIn: 'Pinky Bunny' },
+   { name: 'Docker', noteAr: 'تشغيل Evolution API وحل مشكلة WebSocket Timeout', noteEn: 'Running Evolution API and fixing a WebSocket timeout', usedIn: 'Pinky Bunny (WhatsApp)' },
+   { name: 'Git & GitHub', noteAr: 'إدارة مشاريع متعددة المستودعات', noteEn: 'Managing multi-repository projects', usedIn: 'Black & White (3 repos), Fakhm (2 repos)' },
+   { name: 'Render, Vercel & Cloudinary', noteAr: 'النشر السحابي واستضافة صور المنتجات', noteEn: 'Cloud deployment and product image hosting', usedIn: 'Pinky Bunny, Fakhm, Fresh Cart' }
+  ],
+  ai: [
+   { name: 'Team Leadership', noteAr: 'توزيع المهام ومراجعة الكود لفريق من 7 مطورين', noteEn: 'Task planning and code review for a 7-developer team', usedIn: 'Mostawa' },
+   { name: 'E-Commerce Operations', noteAr: 'إدارة الربط مع شركات الشحن وبوابات الدفع يومياً', noteEn: 'Day-to-day courier and payment-gateway operations', usedIn: 'Pinky Bunny' },
+   { name: 'AI-assisted development workflow', noteAr: 'Claude Code و Gemini و Grok للتصحيح والمراجعة والنماذج الأولية', noteEn: 'Claude Code, Gemini, and Grok for debugging, review, and prototyping', usedIn: 'Daily work' }
+  ]
+ };
+
+ let currentProjectFilter = 'all';
+ let currentSkillCategory = 'backend';
+
+ // 4. RENDER PROJECTS & SKILLS
+ function getGalleryPool() {
+  return projectsData.filter(p => !featuredIds.includes(p.id));
+ }
+
+ // Filter labels show live counts; filters with no projects are hidden
+ function updateFilterButtons() {
+  const pool = getGalleryPool();
+  const dict = i18nData[currentLang];
+  const keyMap = { all: 'filterAll', fullstack: 'filterFullstack', saas: 'filterSaas', frontend: 'filterFrontend' };
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+   const cat = btn.getAttribute('data-filter');
+   const count = cat === 'all' ? pool.length : pool.filter(p => p.category === cat).length;
+   btn.textContent = `${dict[keyMap[cat]]} (${count})`;
+   btn.classList.toggle('hidden', count === 0);
+  });
+ }
+
+ function renderProjects() {
+  const grid = document.getElementById('projects-grid');
+  if (!grid) return;
+  const pool = getGalleryPool();
+  const filtered = currentProjectFilter === 'all'
+   ? pool
+   : pool.filter(p => p.category === currentProjectFilter);
+
+  grid.innerHTML = filtered.map(proj => {
+   const isAr = currentLang === 'ar';
+   const title = isAr ? proj.titleAr : proj.titleEn;
+   const role = isAr ? proj.roleAr : proj.roleEn;
+   const desc = isAr ? proj.descAr : proj.descEn;
+   const period = isAr ? proj.periodAr : proj.periodEn;
+   const liveLabel = isAr ? 'زيارة الموقع ↗' : 'Live Demo ↗';
+
+   const stackHtml = proj.stack.map(s =>
+    `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">${s}</span>`
+   ).join('');
+
+   const reposHtml = proj.repos.map(r =>
+    `<a href="${r.url}" target="_blank" rel="noopener noreferrer" class="tap-target px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono text-white border border-white/15 transition">${r.label} ↗</a>`
+   ).join('');
+
+   const liveBtnHtml = proj.liveUrl
+    ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="tap-target px-3.5 py-1.5 rounded-lg font-bold text-xs transition ${proj.btnStyle}">${liveLabel}</a>`
+    : '';
+
+   const archBtnHtml = proj.archKey
+    ? `<button type="button" data-open-arch="${proj.archKey}" class="tap-target px-3.5 py-1.5 rounded-lg font-bold text-xs transition ${proj.btnStyle}">${isAr ? 'شرح المعمارية ودور القيادة' : 'View Architecture & Role'}</button>`
+    : '';
+
+   const progressHtml = proj.inProgress
+    ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-black">${isAr ? 'قيد التطوير' : 'In Development'}</span>`
+    : '';
+
+   const imageHtml = proj.image
+    ? `<img src="${proj.image}" width="800" height="450" loading="lazy" decoding="async" alt="${isAr ? proj.imageAltAr : proj.imageAltEn}" class="w-full h-auto rounded-xl border border-white/10" />`
+    : '';
+
+   const featuredClass = proj.featured ? 'md:col-span-2' : '';
+   const bodyGrid = proj.featured && proj.image ? 'md:grid md:grid-cols-2 md:gap-6 md:items-start' : '';
+
+   return `
+    <article class="lux-card rounded-2xl p-6 flex flex-col gap-4 border ${proj.cardBorder} ${featuredClass} hover:-translate-y-1 transition-all duration-300">
+     <div class="flex items-center justify-between gap-2 flex-wrap">
+      <span class="text-xs font-mono text-slate-300">${period}</span>
+      <div class="flex items-center gap-2">
+       ${progressHtml}
+       <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border ${proj.badgeStyle}">${proj.badge}</span>
+      </div>
+     </div>
+     <div class="${bodyGrid} space-y-4 md:space-y-0">
+      ${imageHtml}
+      <div class="space-y-3">
+       <div>
+        <h3 class="text-lg sm:text-xl font-bold text-white">${title}</h3>
+        <p class="text-xs font-mono ${proj.roleColor} mt-1">${role}</p>
+       </div>
+       <p class="text-sm text-slate-300 leading-relaxed">${desc}</p>
+       <div class="flex flex-wrap gap-1.5">${stackHtml}</div>
+      </div>
+     </div>
+     <div class="mt-auto pt-4 border-t border-white/10 flex flex-wrap items-center gap-2">
+      ${liveBtnHtml}
+      ${archBtnHtml}
+      ${reposHtml}
+     </div>
+    </article>
+   `;
+  }).join('');
+ }
+
+ const skillIcons = {
+  backend: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
+  frontend: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l-3 3 3 3m8-6l3 3-3 3M14 5l-4 14"/></svg>',
+  devops: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2M7 8h.01M7 16h.01"/></svg>',
+  ai: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.4-1.8M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.8M7 20H2v-2a3 3 0 015.4-1.8M7 20v-2c0-.7.1-1.3.4-1.8m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>'
+ };
+
+ function renderSkills() {
+  const container = document.getElementById('skills-list-container');
+  if (!container) return;
+  const list = skillsData[currentSkillCategory] || [];
+  const usedInLabel = i18nData[currentLang].usedIn;
+  const icon = skillIcons[currentSkillCategory] || '';
+  container.innerHTML = list.map(item => {
+   const note = currentLang === 'ar' ? item.noteAr : item.noteEn;
+   return `
+    <div class="lux-card p-4 rounded-2xl space-y-2">
+     <div class="flex items-center gap-2.5">
+      <span class="w-8 h-8 shrink-0 rounded-lg bg-amber-400/10 text-amber-300 flex items-center justify-center">${icon}</span>
+      <span class="font-bold text-sm sm:text-base text-white">${item.name}</span>
+     </div>
+     <p class="text-xs text-slate-300">${note}</p>
+     <p class="text-xs text-slate-300"><span class="text-amber-300 font-semibold">${usedInLabel}</span> ${item.usedIn}</p>
+    </div>
+   `;
+  }).join('');
+ }
+
+ // 5. INTERACTIVE SCOPE ESTIMATOR LOGIC
+ let selectedEstType = 'ecommerce';
+ const selectedAddons = new Set(['payments', 'shipping', 'cms']);
+
+ const estimatorConfigs = {
+  ecommerce: {
+   titleAr: 'منصة تجارة إلكترونية متكاملة عالية الأداء',
+   titleEn: 'High-Traffic E-Commerce Platform',
+   timelineAr: '5 – 7 أسابيع',
+   timelineEn: '5 – 7 Weeks',
+   stack: 'Laravel 12 / PHP 8.4 or Node.js + React + MySQL/MongoDB + Linux VPS / Render',
+   baseAr: [
+    'معمارية قاعدة بيانات مصممة لدعم +100,000 عميل وكتالوج منتجات كبير',
+    'نظام مصادقة آمن عبر Email OTP مع ملفات عملاء بعناوين متعددة'
+   ],
+   baseEn: [
+    'Database architecture designed to support 100,000+ customers & large catalogs',
+    'Secure Email OTP authentication with multi-address customer profiles'
+   ]
+  },
+  saas: {
+   titleAr: 'منصة SaaS متكاملة قابلة للتوسع ومدعومة بالذكاء الاصطناعي',
+   titleEn: 'Scalable SaaS & AI-Integrated Web Platform',
+   timelineAr: '6 – 8 أسابيع',
+   timelineEn: '6 – 8 Weeks',
+   stack: 'Node.js / Express or Laravel 12 + React / Next.js + Docker + Cloud VPS',
+   baseAr: [
+    'هيكلة معمارية نظيفة متعددة الصلاحيات (Multi-Role SaaS Architecture)',
+    'لوحة تحكم تحليلية وربط متكامل مع خدمات الذكاء الاصطناعي'
+   ],
+   baseEn: [
+    'Clean multi-role SaaS architecture with modular RESTful APIs',
+    'Analytics dashboard and AI workflow automation'
+   ]
+  },
+  backend: {
+   titleAr: 'تطوير Backend API عالي الأداء وربط الأنظمة الخارجية',
+   titleEn: 'High-Performance Backend API & Integrations',
+   timelineAr: '2 – 4 أسابيع',
+   timelineEn: '2 – 4 Weeks',
+   stack: 'Laravel 12 / PHP 8.4 or Node.js / Express + MySQL / MongoDB Atlas',
+   baseAr: [
+    'بناء RESTful APIs مؤمنة بالكامل وموثقة عبر Postman',
+    'تحسين سرعة الاستعلامات ومعالجة العمليات في الخلفية (Queue Workers)'
+   ],
+   baseEn: [
+    'Secure, documented RESTful APIs with background queue workers',
+    'Database schema optimization and webhook pipelines'
+   ]
+  },
+  devops: {
+   titleAr: 'إدارة وتأمين خوادم الإنتاج VPS & Docker وحل الأعطال',
+   titleEn: 'Production Linux VPS, Docker & Server Administration',
+   timelineAr: '1 – 2 أسبوع',
+   timelineEn: '1 – 2 Weeks',
+   stack: 'Ubuntu VPS · CloudPanel · Nginx · Supervisor · Docker Compose · Render',
+   baseAr: [
+    'إعداد كامل لخادم الإنتاج مع Nginx و Supervisor وحماية SSL',
+    'تشخيص وإصلاح مشاكل الحاويات واتصالات WebSocket (مثل Evolution API)'
+   ],
+   baseEn: [
+    'Full Linux VPS provisioning with CloudPanel, Nginx, Supervisor & SSL',
+    'Container debugging and WebSocket timeout resolution (Evolution API)'
+   ]
+  }
+ };
+
+ const addonLabels = {
+  payments: {
+   ar: 'بوابة دفع متعددة الخطوات (InstaPay, Vodafone Cash, Cards, COD)',
+   en: 'Multi-step checkout supporting InstaPay, Vodafone Cash, Cards & COD'
+  },
+  shipping: {
+   ar: 'ربط API شركات الشحن وتتبع الطلبات وإشعارات الاستلام تلقائياً',
+   en: 'Automated shipping-company API integration & order tracking pipeline'
+  },
+  whatsapp: {
+   ar: 'ربط إشعارات WhatsApp التلقائية عبر Dockerized Evolution API',
+   en: 'Dockerized WhatsApp Evolution API automated customer notifications'
+  },
+  cms: {
+   ar: 'لوحة تحكم Admin CMS حية لتحديث المحتوى ومحرك كوبونات خصم',
+   en: 'Live Admin CMS layer for non-technical staff + Discount Coupon Engine'
+  },
+  bilingual: {
+   ar: 'واجهة ثنائية اللغة (عربي RTL / إنجليزي LTR) متوافقة مع كل الشاشات',
+   en: 'Full Bilingual (Arabic RTL / English LTR) responsive user experience'
+  }
+ };
+
+ function updateEstimatorUI() {
+  const cfg = estimatorConfigs[selectedEstType];
+  if (!cfg) return;
+  document.getElementById('est-result-title').textContent = currentLang === 'ar' ? cfg.titleAr : cfg.titleEn;
+  document.getElementById('est-result-timeline').textContent = currentLang === 'ar' ? cfg.timelineAr : cfg.timelineEn;
+  document.getElementById('est-result-stack').textContent = cfg.stack;
+
+  const baseItems = currentLang === 'ar' ? cfg.baseAr : cfg.baseEn;
+  const addonItems = Array.from(selectedAddons).map(key => addonLabels[key][currentLang]);
+  const allItems = [...baseItems, ...addonItems];
+
+  const listEl = document.getElementById('est-result-list');
+  listEl.innerHTML = allItems.map(item =>
+   `<li class="flex items-start gap-2.5"><span class="text-amber-400 mt-0.5">✔</span><span>${item}</span></li>`
+  ).join('');
+ }
+
+ // 6. LANGUAGE SWITCHER
+ function showToast(msg) {
+  const toast = document.getElementById('toast-container');
+  const text = document.getElementById('toast-message');
+  if (!toast || !text) return;
+  text.textContent = msg;
+  toast.classList.remove('opacity-0', 'translate-y-4');
+  toast.classList.add('opacity-100', 'translate-y-0');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+   toast.classList.remove('opacity-100', 'translate-y-0');
+   toast.classList.add('opacity-0', 'translate-y-4');
+  }, 3000);
+ }
+
+ function applyLanguage(lang) {
+  currentLang = lang;
+  const htmlEl = document.documentElement;
+  htmlEl.setAttribute('lang', lang);
+  htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+  const toggleBtn = document.getElementById('btn-lang-toggle');
+  if (toggleBtn) {
+   toggleBtn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+   toggleBtn.setAttribute('aria-label', lang === 'ar' ? 'Switch language to English' : 'التبديل إلى العربية');
+  }
+
+  const dict = i18nData[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+   const key = el.getAttribute('data-i18n');
+   if (dict[key]) {
+    el.textContent = dict[key];
+   }
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+   const key = el.getAttribute('data-i18n-placeholder');
+   if (dict[key]) {
+    el.setAttribute('placeholder', dict[key]);
+   }
+  });
+
+  updateFilterButtons();
+  renderProjects();
+  renderSkills();
+  updateEstimatorUI();
+  document.documentElement.classList.add('i18n-ready');
+ }
+
+ // 7. BILINGUAL ARCHITECTURE BLUEPRINT MODAL
+ function openArchModal(projectKey) {
+  const modal = document.getElementById('arch-modal');
+  const body = document.getElementById('arch-modal-body');
+  if (!modal || !body) return;
+
+  const isAr = currentLang === 'ar';
+
+  if (projectKey === 'pinkbunny') {
+   body.innerHTML = `
+    <div class="space-y-5">
+     <span class="px-3 py-1 rounded-full text-xs font-mono bg-pink-500/20 text-pink-300 border border-pink-500/30">
+      ${isAr ? 'المخطط المعماري · PINKY BUNNY & DASTA MARKET' : 'SYSTEM ARCHITECTURE · PINKY BUNNY & DASTA MARKET'}
+     </span>
+     <h3 id="arch-modal-title" class="text-xl sm:text-2xl font-extrabold text-white">
+      ${isAr ? 'معمارية Laravel 12 (مصممة لدعم +100,000 عميل) وخط سير الطلبات' : 'Laravel 12 Architecture (Designed to Support 100,000+ Customers) & Order Pipeline'}
+     </h3>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-pink-500/30 space-y-1.5">
+       <div class="font-mono text-pink-400 font-bold">1. ${isAr ? 'الواجهة والمصادقة الآمنة' : 'BILINGUAL FRONTEND & OTP AUTH'}</div>
+       <p class="text-slate-300">${isAr ? 'واجهة ثنائية اللغة (عربي/إنجليزي) مع تسجيل دخول مؤمن عبر Email OTP واستعادة كلمة المرور وملفات عملاء بعناوين متعددة.' : 'Bilingual AR/EN storefront with secure Email OTP authentication, password recovery, and multi-address customer profiles.'}</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30 space-y-1.5">
+       <div class="font-mono text-amber-300 font-bold">2. ${isAr ? 'منظومة الدفع متعددة الخطوات' : 'MULTI-STEP CHECKOUT ENGINE'}</div>
+       <p class="text-slate-300">${isAr ? 'دعم كامل لـ 4 قنوات دفع: InstaPay و Vodafone Cash والبطاقات البنكية والدفع عند الاستلام (COD).' : 'Seamless checkout supporting InstaPay, Vodafone Cash, bank cards, and Cash-on-Delivery (COD).'}</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-1.5">
+       <div class="font-mono text-cyan-300 font-bold">3. ${isAr ? 'أتمتة الشحن و WhatsApp API' : 'COURIER API & WHATSAPP PIPELINE'}</div>
+       <p class="text-slate-300">${isAr ? 'إرسال الطلبات تلقائياً للمخزن وشركة الشحن مع إشعارات البريد و WhatsApp عبر حاوية Docker Evolution API.' : 'Automated order forwarding to warehouse/courier partner plus email & Dockerized Evolution API (WhatsApp) notifications.'}</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30 space-y-1.5">
+       <div class="font-mono text-emerald-300 font-bold">4. ${isAr ? 'خادم الإنتاج VPS & Render' : 'PRODUCTION VPS & RENDER DEPLOY'}</div>
+       <p class="text-slate-300">${isAr ? 'إدارة بيئة Ubuntu VPS و CloudPanel و Nginx و Supervisor و MySQL و PHP 8.4 والنشر السحابي على Render.' : 'Managed Ubuntu VPS with CloudPanel, Nginx, Supervisor, MySQL, PHP 8.4, and cloud deployment on Render.'}</p>
+      </div>
+     </div>
+     <div class="flex flex-wrap gap-3 pt-2">
+      <a href="https://pinkbunny-new.onrender.com/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-pink-600 text-white font-bold text-xs">
+       ${isAr ? 'زيارة الموقع الحي (pinkbunny-new.onrender.com) ↗' : 'Visit Live Store (pinkbunny-new.onrender.com) ↗'}
+      </a>
+      <a href="https://github.com/Eyad-Gamal/pinkbunny_new" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-white/10 text-white font-mono text-xs border border-white/15">
+       GitHub Repository ↗
+      </a>
+     </div>
+    </div>
+   `;
+  } else if (projectKey === 'blackwhite') {
+   body.innerHTML = `
+    <div class="space-y-5">
+     <span class="px-3 py-1 rounded-full text-xs font-mono bg-white/15 text-white border border-white/30">
+      ${isAr ? 'المخطط المعماري · BLACK & WHITE STREETWEAR' : '3-TIER ARCHITECTURE · BLACK & WHITE STREETWEAR'}
+     </span>
+     <h3 id="arch-modal-title" class="text-xl sm:text-2xl font-extrabold text-white">
+      ${isAr ? 'معمارية المستودعات الثلاثة (Node.js + React Storefront + React Admin CMS)' : 'Decoupled 3-Repository Architecture (Node.js + React Storefront + Admin CMS)'}
+     </h3>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30 space-y-2">
+       <div class="font-mono text-amber-300 font-bold">1. BACKEND API</div>
+       <p class="text-slate-300">${isAr ? 'مبني بـ Node.js و Express و MongoDB لإدارة 85 منتجاً حياً ومحرك كوبونات الخصم وإشعارات البريد.' : 'Node.js, Express & MongoDB backend managing 85 live products, discount coupon engine, and email notifications.'}</p>
+       <a href="https://github.com/Eyad-Gamal/black-white-backend" target="_blank" rel="noopener noreferrer" class="inline-block text-amber-300 font-mono underline text-xs">black-white-backend ↗</a>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-2">
+       <div class="font-mono text-cyan-300 font-bold">2. STOREFRONT UI</div>
+       <p class="text-slate-300">${isAr ? 'واجهة متجر React.js سريعة بهوية Black & White تعرض الكتالوج الحي وتدعم تطبيق الكوبونات.' : 'High-contrast React.js storefront delivering fast product discovery, variant selection, and coupon checkout.'}</p>
+       <a href="https://github.com/Eyad-Gamal/black-white-frontend" target="_blank" rel="noopener noreferrer" class="inline-block text-cyan-300 font-mono underline text-xs">black-white-frontend ↗</a>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30 space-y-2">
+       <div class="font-mono text-emerald-300 font-bold">3. ADMIN CMS</div>
+       <p class="text-slate-300">${isAr ? 'لوحة تحكم شاملة مع طبقة CMS حية تمكّن غير التقنيين من تحديث محتوى المتجر مباشرة.' : 'React admin dashboard with a live CMS layer allowing non-technical staff to update storefront content live.'}</p>
+       <a href="https://github.com/Eyad-Gamal/black-white-adminpanel" target="_blank" rel="noopener noreferrer" class="inline-block text-emerald-300 font-mono underline text-xs">black-white-adminpanel ↗</a>
+      </div>
+     </div>
+     <div class="flex flex-wrap gap-3 pt-2">
+      <a href="https://blackandwhite.live" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-white text-black font-bold text-xs">
+       ${isAr ? 'زيارة المتجر الحي (blackandwhite.live) ↗' : 'Visit Live Storefront (blackandwhite.live) ↗'}
+      </a>
+     </div>
+    </div>
+   `;
+  } else if (projectKey === 'mostawa') {
+   body.innerHTML = `
+    <div class="space-y-5">
+     <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-400/35">
+      ${isAr ? 'قيد التطوير · MOSTAWA AI EDUCATIONAL SAAS' : 'IN DEVELOPMENT · MOSTAWA AI EDUCATIONAL SAAS'}
+     </span>
+     <h3 id="arch-modal-title" class="text-xl sm:text-2xl font-extrabold text-white">
+      ${isAr ? 'منصة مُستوى (Mostawa) — معمارية النظام وقيادة فريق من 7 مطورين' : 'Mostawa — System Architecture & 7-Developer Team Leadership'}
+     </h3>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30 space-y-1.5">
+       <div class="font-mono text-amber-300 font-bold">1. ${isAr ? 'دور القيادة والتنسيق الهندسي' : 'TEAM LEADERSHIP & ARCHITECTURE'}</div>
+       <p class="text-slate-300">${isAr ? 'تقسيم المهام بين 7 مطورين (Backend, Web, Flutter, AI)، تصميم عقود الـ REST APIs، ومراجعة الـ Pull Requests لضمان تكامل الوحدات.' : 'Splitting tasks across 7 developers (Backend, Web, Flutter, AI), defining REST API contracts, and reviewing PRs across all modules.'}</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30 space-y-1.5">
+       <div class="font-mono text-emerald-300 font-bold">2. ${isAr ? 'الحضور الذكي بـ Dynamic QR' : 'DYNAMIC QR ATTENDANCE'}</div>
+       <p class="text-slate-300">${isAr ? 'توليد رموز QR متغيرة ومشفرة لحظياً لمنع الغش في تسجيل الحضور عبر تطبيق الموبايل (Flutter) والربط الفوري مع Laravel API.' : 'Time-rotating encrypted QR tokens preventing attendance spoofing via the Flutter mobile app and Laravel backend.'}</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-1.5">
+       <div class="font-mono text-cyan-300 font-bold">3. ${isAr ? 'التنبؤ المبكر بالمخاطر الأكاديمية (AI)' : 'EARLY ACADEMIC RISK PREDICTION'}</div>
+       <p class="text-slate-300">${isAr ? 'نموذج تعلم آلة (Python) يحلل انتظام الحضور ونتائج التقييمات لتنبيه المعلم وولي الأمر مبكراً قبل تراجع مستوى الطالب.' : 'Python ML service analyzing attendance and assessment trends to flag at-risk students early for teachers and parents.'}</p>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-pink-500/30 space-y-1.5">
+       <div class="font-mono text-pink-300 font-bold">4. ${isAr ? '4 بوابات مترابطة (Web & Mobile)' : '4 CONNECTED ROLE PORTALS'}</div>
+       <p class="text-slate-300">${isAr ? 'لوحات مخصصة للطالب، وولي الأمر، والمعلم، والإدارة مبنية بـ React / Next.js و Flutter فوق نواة Laravel & MySQL.' : 'Dedicated portals for Students, Parents, Teachers, and Admins built with React / Next.js and Flutter on a Laravel & MySQL core.'}</p>
+      </div>
+     </div>
+    </div>
+   `;
+  } else {
+   body.innerHTML = `
+    <div class="space-y-5">
+     <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/20 text-amber-300 border border-amber-400/35">
+      ${isAr ? 'المخطط المعماري · FAKHM LUXURY PERFUMES' : 'MERN ARCHITECTURE · FAKHM LUXURY PERFUMES'}
+     </span>
+     <h3 id="arch-modal-title" class="text-xl sm:text-2xl font-extrabold text-white">
+      ${isAr ? 'معمارية MERN Stack مع Cloudinary ولوحة تحكم مستقلة' : 'MERN Stack Architecture with Cloudinary CDN & Admin Dashboard'}
+     </h3>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-amber-500/30 space-y-2">
+       <div class="font-mono text-amber-300 font-bold">1. REACT + VITE STOREFRONT</div>
+       <p class="text-slate-300">${isAr ? 'واجهة فاخرة باللونين الأسود والذهبي تدعم اللغتين العربية والإنجليزية عبر react-i18next.' : 'Luxury dark-and-gold storefront with full Arabic/English internationalization via react-i18next.'}</p>
+       <a href="https://fakhm-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="inline-block text-amber-300 font-mono underline text-xs">fakhm-frontend.onrender.com ↗</a>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-2">
+       <div class="font-mono text-cyan-300 font-bold">2. NODE / EXPRESS & MONGODB</div>
+       <p class="text-slate-300">${isAr ? 'بنية MVC مع قاعدة بيانات MongoDB Atlas وربط Cloudinary CDN ومحرك أكواد خصم PromoCode.' : 'MVC backend on Node.js/Express with MongoDB Atlas, Cloudinary image pipeline, and PromoCode engine.'}</p>
+       <a href="https://github.com/Eyad-Gamal/fakhm" target="_blank" rel="noopener noreferrer" class="inline-block text-cyan-300 font-mono underline text-xs">Eyad-Gamal/fakhm ↗</a>
+      </div>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30 space-y-2">
+       <div class="font-mono text-emerald-300 font-bold">3. ADMIN DASHBOARD</div>
+       <p class="text-slate-300">${isAr ? 'لوحة تحكم مستقلة لإدارة العطور، التصنيفات، أكواد الخصم، وإعدادات المتجر مع ربط الطلبات عبر WhatsApp.' : 'Dedicated admin panel managing products, categories, promo codes, and WhatsApp order flows.'}</p>
+       <a href="https://github.com/Eyad-Gamal/fakhm-adminpanel" target="_blank" rel="noopener noreferrer" class="inline-block text-emerald-300 font-mono underline text-xs">Eyad-Gamal/fakhm-adminpanel ↗</a>
+      </div>
+     </div>
+     <div class="flex flex-wrap gap-3 pt-2">
+      <a href="https://fakhm-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl gold-btn text-xs">
+       ${isAr ? 'زيارة متجر فخم الحي (fakhm-frontend.onrender.com) ↗' : 'Visit Fakhm Live Store (fakhm-frontend.onrender.com) ↗'}
+      </a>
+     </div>
+    </div>
+   `;
+  }
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.getElementById('btn-close-arch-modal').focus();
+ }
+
+ // 8. WARM LUXURY THREE.JS 3D SCENE
+ let scene, camera, renderer, coreGroup, wireCore, innerKnot, ringOrbit1, ringOrbit2, particleSystem;
+ let mouseX = 0, mouseY = 0;
+
+ function initThreeJS() {
+  const canvas = document.getElementById('webgl-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x07090e, 0.028);
+
+  camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.set(0, 0, 23);
+
+  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  coreGroup = new THREE.Group();
+  scene.add(coreGroup);
+
+  // 1. Golden Architectural Wireframe Icosahedron
+  const icoGeo = new THREE.IcosahedronGeometry(5.8, 1);
+  const icoMat = new THREE.MeshBasicMaterial({
+   color: 0xd4af37,
+   wireframe: true,
+   transparent: true,
+   opacity: 0.2
+  });
+  wireCore = new THREE.Mesh(icoGeo, icoMat);
+  coreGroup.add(wireCore);
+
+  // 2. Inner 3D TorusKnot
+  const knotGeo = new THREE.TorusKnotGeometry(2.6, 0.5, 100, 16);
+  const knotMat = new THREE.MeshStandardMaterial({
+   color: 0x1e293b,
+   emissive: 0xd4af37,
+   emissiveIntensity: 0.22,
+   metalness: 0.85,
+   roughness: 0.2,
+   wireframe: true
+  });
+  innerKnot = new THREE.Mesh(knotGeo, knotMat);
+  coreGroup.add(innerKnot);
+
+  // 3. Subtle Rose & Cyan Orbit Rings
+  const ringGeo1 = new THREE.TorusGeometry(8.5, 0.05, 16, 100);
+  const ringMat1 = new THREE.MeshBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.3 });
+  ringOrbit1 = new THREE.Mesh(ringGeo1, ringMat1);
+  ringOrbit1.rotation.x = Math.PI / 3;
+  coreGroup.add(ringOrbit1);
+
+  const ringGeo2 = new THREE.TorusGeometry(10.4, 0.04, 16, 100);
+  const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.2 });
+  ringOrbit2 = new THREE.Mesh(ringGeo2, ringMat2);
+  ringOrbit2.rotation.y = Math.PI / 4;
+  coreGroup.add(ringOrbit2);
+
+  // 4. Warm Golden Starfield (lighter on mobile)
+  const particleCount = window.innerWidth < 768 ? 150 : 550;
+  const positions = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount * 3; i += 3) {
+   positions[i] = (Math.random() - 0.5) * 72;
+   positions[i + 1] = (Math.random() - 0.5) * 72;
+   positions[i + 2] = (Math.random() - 0.5) * 48;
+  }
+  const partGeo = new THREE.BufferGeometry();
+  partGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const partMat = new THREE.PointsMaterial({
+   color: 0xf3e5ab,
+   size: 0.15,
+   transparent: true,
+   opacity: 0.6
+  });
+  particleSystem = new THREE.Points(partGeo, partMat);
+  scene.add(particleSystem);
+
+  // Lights
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+  scene.add(ambientLight);
+  const pointLight1 = new THREE.PointLight(0xd4af37, 2.2, 50);
+  pointLight1.position.set(12, 12, 12);
+  scene.add(pointLight1);
+  const pointLight2 = new THREE.PointLight(0xec4899, 1.8, 50);
+  pointLight2.position.set(-12, -10, 10);
+  scene.add(pointLight2);
+
+  window.addEventListener('mousemove', (e) => {
+   mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+   mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  window.addEventListener('resize', () => {
+   if (!camera || !renderer) return;
+   camera.aspect = window.innerWidth / window.innerHeight;
+   camera.updateProjectionMatrix();
+   renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  animateThreeJS();
+ }
+
+ // Pause rendering when the tab is hidden
+ let rafId = null, running = true;
+ document.addEventListener('visibilitychange', () => {
+  running = !document.hidden;
+  if (running && renderer && rafId === null) animateThreeJS();
+ });
+
+ function animateThreeJS() {
+  if (!running) { rafId = null; return; }
+  rafId = requestAnimationFrame(animateThreeJS);
+  if (!renderer || !scene || !camera) return;
+
+  if (wireCore && innerKnot && ringOrbit1 && ringOrbit2) {
+   wireCore.rotation.y += 0.0028;
+   wireCore.rotation.x += 0.0015;
+   innerKnot.rotation.y -= 0.0045;
+   innerKnot.rotation.z += 0.003;
+   ringOrbit1.rotation.z += 0.004;
+   ringOrbit2.rotation.x -= 0.003;
+  }
+
+  if (particleSystem) {
+   particleSystem.rotation.y += 0.0006;
+  }
+
+  const scrollY = window.scrollY || 0;
+  const targetX = mouseX * 2.8;
+  const targetY = -mouseY * 2.0 - (scrollY * 0.0025);
+  coreGroup.position.x += (targetX - coreGroup.position.x) * 0.05;
+  coreGroup.position.y += (targetY - coreGroup.position.y) * 0.05;
+
+  renderer.render(scene, camera);
+ }
+
+ // 9. EVENT LISTENERS & INITIALIZATION
+ window.addEventListener('DOMContentLoaded', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) initThreeJS();
+  applyLanguage(currentLang);
+
+  // Language Toggle
+  document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+   const nextLang = currentLang === 'ar' ? 'en' : 'ar';
+   applyLanguage(nextLang);
+   try { localStorage.setItem('lang', nextLang); } catch (e) {}
+   showToast(nextLang === 'ar' ? 'تم التبديل إلى اللغة العربية' : 'Switched to English');
+  });
+
+  // Mobile Menu Drawer
+  const mobileDrawer = document.getElementById('mobile-menu-drawer');
+  const mobileBtn = document.getElementById('btn-mobile-menu');
+  mobileBtn.addEventListener('click', () => {
+   mobileDrawer.classList.toggle('hidden');
+   mobileDrawer.classList.toggle('flex');
+   mobileBtn.setAttribute('aria-expanded', String(!mobileDrawer.classList.contains('hidden')));
+  });
+  document.querySelectorAll('.mobile-nav-item').forEach(link => {
+   link.addEventListener('click', () => {
+    mobileDrawer.classList.add('hidden');
+    mobileDrawer.classList.remove('flex');
+    mobileBtn.setAttribute('aria-expanded', 'false');
+   });
+  });
+
+  // Project Archive Filter Buttons
+  document.querySelectorAll('[data-filter]').forEach(btn => {
+   btn.addEventListener('click', () => {
+    currentProjectFilter = btn.getAttribute('data-filter');
+    document.querySelectorAll('[data-filter]').forEach(b => {
+     b.className = 'proj-filter-btn tap-target px-4 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition';
+     b.setAttribute('aria-pressed', 'false');
+    });
+    btn.className = 'proj-filter-btn tap-target px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-black transition';
+    btn.setAttribute('aria-pressed', 'true');
+    updateFilterButtons();
+    renderProjects();
+   });
+  });
+
+  // Skill Category Tabs
+  document.querySelectorAll('[data-skill-cat]').forEach(btn => {
+   btn.addEventListener('click', () => {
+    currentSkillCategory = btn.getAttribute('data-skill-cat');
+    document.querySelectorAll('[data-skill-cat]').forEach(b => {
+     b.className = 'skill-tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 border border-white/10 transition';
+    });
+    btn.className = 'skill-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-black transition';
+    renderSkills();
+   });
+  });
+
+  // Estimator Project Type Selection
+  document.querySelectorAll('[data-est-type]').forEach(btn => {
+   btn.addEventListener('click', () => {
+    selectedEstType = btn.getAttribute('data-est-type');
+    document.querySelectorAll('[data-est-type]').forEach(b => {
+     b.className = 'est-type-btn p-4 rounded-2xl text-start border border-white/10 bg-white/5 hover:bg-white/10 transition';
+    });
+    btn.className = 'est-type-btn p-4 rounded-2xl text-start border-2 border-amber-400 bg-amber-500/10 transition';
+    updateEstimatorUI();
+   });
+  });
+
+  // Estimator Addons Toggle
+  document.querySelectorAll('[data-addon]').forEach(btn => {
+   btn.addEventListener('click', () => {
+    const addon = btn.getAttribute('data-addon');
+    if (selectedAddons.has(addon)) {
+     selectedAddons.delete(addon);
+     btn.className = 'est-addon-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-300 border border-white/15 transition';
+    } else {
+     selectedAddons.add(addon);
+     btn.className = 'est-addon-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/50 transition';
+    }
+    updateEstimatorUI();
+   });
+  });
+
+  // Send Estimator Blueprint via WhatsApp
+  document.getElementById('btn-send-estimate-wa').addEventListener('click', () => {
+   const cfg = estimatorConfigs[selectedEstType];
+   const addonsText = Array.from(selectedAddons).map(k => addonLabels[k].en).join(', ');
+   const msg = currentLang === 'ar'
+    ? `مرحباً باشمهندس إياد، قمت بتحديد نطاق مشروعي عبر البورتفوليو:\n- نوع المشروع: ${cfg.titleAr}\n- المدة المتوقعة: ${cfg.timelineAr}\n- الإضافات: ${addonsText || 'أساسي'}\nأود مناقشة التفاصيل والبدء في التنفيذ.`
+    : `Hi Eyad, I configured my project scope on your portfolio:\n- Project Type: ${cfg.titleEn}\n- Estimated Timeline: ${cfg.timelineEn}\n- Modules: ${addonsText || 'Core'}\nI'd love to discuss the details.`;
+   window.open('https://wa.me/201500043512?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+  });
+
+  // Copy Buttons
+  function copyText(val) {
+   if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(val).catch(() => {});
+   }
+   const temp = document.createElement('textarea');
+   temp.value = val;
+   document.body.appendChild(temp);
+   temp.select();
+   document.execCommand('copy');
+   document.body.removeChild(temp);
+  }
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+   btn.addEventListener('click', () => {
+    const val = btn.getAttribute('data-copy');
+    copyText(val);
+    showToast((currentLang === 'ar' ? 'تم النسخ: ' : 'Copied: ') + val);
+   });
+  });
+
+  // Contact Form Submission
+  function buildContactMessage() {
+   const name = document.getElementById('client-name').value.trim() || 'Client';
+   const contact = document.getElementById('client-contact').value.trim() || 'N/A';
+   const catSelect = document.getElementById('project-category');
+   const cat = catSelect.options[catSelect.selectedIndex].text;
+   const timeSelect = document.getElementById('project-budget');
+   const timeline = timeSelect.options[timeSelect.selectedIndex].text;
+   const details = document.getElementById('project-details').value.trim() || '-';
+   const text = currentLang === 'ar'
+    ? `مرحباً باشمهندس إياد،\nالاسم: ${name}\nالتواصل: ${contact}\nنوع المشروع: ${cat}\nالجدول الزمني: ${timeline}\nالتفاصيل:\n${details}`
+    : `Hi Eyad,\nName: ${name}\nContact: ${contact}\nCategory: ${cat}\nTimeline: ${timeline}\nDetails:\n${details}`;
+   return { name, text };
+  }
+
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+   e.preventDefault();
+   const data = buildContactMessage();
+   showToast(currentLang === 'ar' ? 'جاري فتح واتساب...' : 'Opening WhatsApp...');
+   window.open('https://wa.me/201500043512?text=' + encodeURIComponent(data.text), '_blank', 'noopener,noreferrer');
+  });
+
+  document.getElementById('btn-submit-email').addEventListener('click', () => {
+   const data = buildContactMessage();
+   const subject = `Project Inquiry from ${data.name}`;
+   showToast(currentLang === 'ar' ? 'جاري فتح البريد الإلكتروني...' : 'Opening Email Client...');
+   window.location.href = `mailto:eyad.g.saleh@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(data.text)}`;
+  });
+
+  // Fallback for visitors without WhatsApp / mail client
+  document.getElementById('btn-copy-message').addEventListener('click', () => {
+   const data = buildContactMessage();
+   copyText(data.text);
+   showToast(i18nData[currentLang].msgCopied);
+  });
+
+  // Architecture Blueprint Modal (focus moves into the dialog and back to the opener)
+  const archModal = document.getElementById('arch-modal');
+  let archOpener = null;
+  function closeArchModal() {
+   archModal.classList.add('hidden');
+   archModal.classList.remove('flex');
+   if (archOpener) archOpener.focus();
+  }
+  document.addEventListener('click', (e) => {
+   const btn = e.target.closest('[data-open-arch]');
+   if (btn) {
+    archOpener = btn;
+    openArchModal(btn.getAttribute('data-open-arch'));
+   }
+  });
+  document.getElementById('btn-close-arch-modal').addEventListener('click', closeArchModal);
+  archModal.addEventListener('click', (e) => {
+   if (e.target === archModal) closeArchModal();
+  });
+  document.addEventListener('keydown', (e) => {
+   if (e.key === 'Escape' && !archModal.classList.contains('hidden')) closeArchModal();
+  });
+
+  // Subtle 3D Tilt on Portrait Card
+  const heroCard = document.getElementById('hero-portrait-card');
+  if (heroCard) {
+   heroCard.addEventListener('mousemove', (e) => {
+    const rect = heroCard.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    heroCard.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+   });
+   heroCard.addEventListener('mouseleave', () => {
+    heroCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+   });
+  }
+ });
+ </script>
+</body>
+</html>
